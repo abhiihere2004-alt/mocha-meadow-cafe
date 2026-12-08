@@ -1,0 +1,2123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Mocha & Meadow Café — a neighbourhood café in Melbourne serving freshly brewed coffee, all-day breakfast and house-baked treats. Warm mochas, meadow-fresh mornings." />
+    <link rel="icon" type="image/png" sizes="180x180" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mocha &amp; Meadow Café" />
+    <meta property="og:title" content="Mocha &amp; Meadow Café — Melbourne" />
+    <meta property="og:description" content="A neighbourhood café in Melbourne serving freshly brewed coffee, all-day breakfast and house-baked treats. Warm mochas, meadow-fresh mornings." />
+    <meta property="og:image" content="assets/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mocha &amp; Meadow Café — Melbourne" />
+    <meta name="twitter:description" content="A neighbourhood café in Melbourne serving freshly brewed coffee, all-day breakfast and house-baked treats. Warm mochas, meadow-fresh mornings." />
+    <meta name="twitter:image" content="assets/hero.jpg" />
+    <title>Mocha &amp; Meadow Café — Melbourne</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/hatch-maps.css" />
+    <style>
+      :root {
+        --bg: #FAF6EF;
+        --surface: #FFFFFF;
+        --surface-2: #F3EBDD;
+        --ink: #2B2622;
+        --ink-soft: #5C5348;
+        --line: #E5DAC7;
+        --accent: #6F4E37;
+        --accent-ink: #FFFFFF;
+        --wa: #3E7C4F;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1D1915;
+          --surface: #282219;
+          --surface-2: #241E17;
+          --ink: #F2EADF;
+          --ink-soft: #C4B6A2;
+          --line: #453A2C;
+          --accent: #C9AE8C;
+          --accent-ink: #241C12;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: inherit; }
+      h1, h2, h3 { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; margin: 0; }
+      p { margin: 0; }
+      section { scroll-margin-top: 84px; }
+      button, a.btn, input, textarea { min-height: 44px; font-family: inherit; }
+
+      .wrap { max-width: 1152px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+      @media (min-width: 1024px) { .wrap { padding-left: 32px; padding-right: 32px; } }
+      .kicker { letter-spacing: .25em; text-transform: uppercase; font-size: 13px; font-weight: 600; color: var(--accent); }
+      .h2 { font-size: 2.25rem; font-weight: 600; line-height: 1.15; margin-top: 12px; }
+      @media (min-width: 640px) { .h2 { font-size: 2.75rem; } }
+      .soft { color: var(--ink-soft); font-weight: 300; }
+      .center { text-align: center; }
+      .section { padding: 80px 0; }
+      @media (min-width: 640px) { .section { padding: 96px 0; } }
+      .band { background: var(--surface-2); }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        padding: 10px 28px; border-radius: 999px; font-weight: 500; font-size: 16px;
+        text-decoration: none; border: none; cursor: pointer; transition: opacity .2s ease, background .2s ease;
+      }
+      .btn:hover { opacity: .9; }
+      .btn-accent { background: var(--accent); color: var(--accent-ink); }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-light { background: #fff; color: #2B2622; }
+      /* Ordering options, in order of prominence: Order Online, Call,
+         Text Us (SMS), then WhatsApp as a smaller secondary option.
+         Order Online scrolls to the order/message form (#order); to use
+         a DoorDash / Uber Eats / Square page instead, point those links
+         at that URL — see assets/README.txt. */
+      .order-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .order-actions.center { justify-content: center; }
+      .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+      .btn-outline-light { background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.85); color: #fff; }
+      .btn-wa-small { background: transparent; border: 1.5px solid var(--wa); color: var(--wa); font-size: 14px; padding: 8px 18px; }
+      .btn-wa-small-light { border-color: rgba(168,216,185,.9); color: #CDEBD6; }
+
+      /* Header */
+      #site-header { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s ease, box-shadow .3s ease; }
+      #site-header .bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+      #site-header.scrolled { background: var(--bg); box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(43,38,34,.07); }
+      .brand { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 600; text-decoration: none; color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.35); letter-spacing: -.01em; }
+      .brand em { font-weight: 500; }
+      #site-header.scrolled .brand, #site-header.scrolled .nav-link, #site-header.scrolled .burger { color: var(--ink); text-shadow: none; }
+      .main-nav { display: none; align-items: center; gap: 32px; font-size: 15px; font-weight: 500; }
+      @media (min-width: 768px) { .main-nav { display: flex; } }
+      .nav-link { color: #fff; text-decoration: none; text-shadow: 0 1px 10px rgba(0,0,0,.35); position: relative; padding: 6px 0; }
+      .nav-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: currentColor; transition: width .25s ease; }
+      .nav-link:hover::after, .nav-link:focus-visible::after { width: 100%; }
+      .header-cta { display: none; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+      @media (min-width: 640px) { .header-cta { display: inline-flex; } }
+      .burger { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: none; color: #fff; cursor: pointer; }
+      @media (min-width: 768px) { .burger { display: none; } }
+      #mobile-menu { display: none; background: var(--bg); color: var(--ink); box-shadow: 0 20px 30px rgba(0,0,0,.15); border-top: 1px solid var(--line); }
+      #mobile-menu.open { display: block; }
+      #mobile-menu nav { padding: 12px 20px 20px; display: flex; flex-direction: column; font-size: 16px; font-weight: 500; }
+      #mobile-menu nav a.mlink { padding: 13px 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+      #mobile-menu nav a.mlink:last-of-type { border-bottom: none; }
+      #mobile-menu .btn { margin-top: 10px; }
+      #mobile-menu .order-actions { flex-direction: column; align-items: stretch; gap: 0; }
+
+      /* Hero */
+      .hero { position: relative; min-height: 92vh; display: flex; align-items: center; overflow: hidden; }
+      .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      /* Latte-art reel as the hero background; the photo above stays
+         underneath as the fallback if the video cannot load. */
+      .hero video.bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+      .hero .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(24,18,12,.82) 0%, rgba(24,18,12,.52) 45%, rgba(24,18,12,.42) 100%); }
+      .hero-video-ui { position: absolute; right: 20px; bottom: 20px; z-index: 2; display: flex; align-items: center; gap: 12px; color: #fff; }
+      .hero-video-caption { text-align: right; font-size: 14px; font-weight: 500; line-height: 1.35; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+      .hero-video-caption span { display: block; font-size: 12px; font-weight: 300; color: rgba(255,255,255,.78); }
+      .hero-video-toggle { flex-shrink: 0; width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: rgba(24,18,12,.45); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      .hero-video-toggle:hover { background: rgba(24,18,12,.65); }
+      .hero .inner { position: relative; width: 100%; padding-top: 112px; padding-bottom: 80px; text-align: center; color: #fff; }
+      .hero .est { letter-spacing: .3em; text-transform: uppercase; font-size: 13px; font-weight: 500; color: #EAD9BE; }
+      .hero h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); font-weight: 600; line-height: 1.05; margin-top: 16px; }
+      .hero .tagline { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 22px; margin-top: 16px; color: #F3E7D3; }
+      @media (min-width: 640px) { .hero .tagline { font-size: 24px; } }
+      .hero .sub { max-width: 560px; margin: 20px auto 0; font-weight: 300; color: rgba(255,255,255,.85); }
+      .hero .ctas { margin-top: 36px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+      .hero .ctas .order-actions { justify-content: center; }
+      .hero .ctas .btn { width: auto; max-width: 340px; }
+      @media (max-width: 639px) { .hero .ctas > .btn, .hero .ctas .order-actions .btn-accent { width: 100%; } .hero .ctas .order-actions { width: 100%; max-width: 340px; } }
+
+      /* About */
+      .about-grid { display: grid; gap: 48px; align-items: center; }
+      @media (min-width: 768px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+      .about-photo { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 20px 40px rgba(43,38,34,.18); }
+      @media (min-width: 640px) { .about-photo { height: 520px; } }
+      .about-copy p.body { margin-top: 20px; font-weight: 300; color: var(--ink-soft); }
+      .about-copy p.body + p.body { margin-top: 16px; }
+      .highlights { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .highlight { background: var(--surface-2); border-radius: 8px; padding: 16px 10px; text-align: center; }
+      .highlight svg { margin: 0 auto; color: var(--accent); }
+      .highlight .t { margin-top: 8px; font-weight: 500; font-size: 15px; }
+      .highlight .d { font-size: 14px; color: var(--ink-soft); font-weight: 300; }
+
+      /* Menu */
+      .tabs { margin-top: 40px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+      .tab-btn { padding: 10px 26px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 500; font-size: 16px; cursor: pointer; transition: all .25s ease; }
+      @media (min-width: 640px) { .tab-btn { padding: 10px 32px; } }
+      .tab-btn[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+      .menu-panel { display: none; margin-top: 40px; background: var(--surface); border-radius: 8px; padding: 8px 24px; box-shadow: 0 2px 10px rgba(43,38,34,.05); }
+      @media (min-width: 640px) { .menu-panel { padding: 8px 40px; } }
+      .menu-panel.active { display: block; animation: fadeIn .35s ease; }
+      @media (min-width: 640px) { .menu-panel.active { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+      .menu-item { padding: 20px 0; border-bottom: 1px dashed var(--line); }
+      .menu-item:last-child { border-bottom: none; }
+      @media (min-width: 640px) { .menu-panel .menu-item:nth-last-child(2) { border-bottom: none; } }
+      .menu-item .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+      .menu-item h3 { font-size: 20px; font-weight: 600; }
+      .menu-item .price { font-weight: 500; color: var(--accent); white-space: nowrap; }
+      .menu-item p { margin-top: 4px; color: var(--ink-soft); font-weight: 300; }
+      /* Menu items carry a photo thumbnail beside the text. */
+      .menu-item.has-photo { display: flex; align-items: center; gap: 16px; }
+      .menu-photo { width: 88px; height: 88px; flex-shrink: 0; object-fit: cover; border-radius: 10px; }
+      @media (min-width: 640px) { .menu-photo { width: 104px; height: 104px; } }
+      .menu-text { flex: 1; min-width: 0; }
+      .menu-cta { text-align: center; margin-top: 32px; }
+
+      /* Gallery */
+      .gallery-grid { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (min-width: 640px) { .gallery-grid { gap: 16px; } }
+      @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+      .g-item { position: relative; overflow: hidden; border-radius: 8px; margin: 0; }
+      .g-item img { width: 100%; height: 208px; object-fit: cover; transition: transform .6s ease; }
+      @media (min-width: 640px) { .g-item img { height: 288px; } }
+      .g-item:hover img, .g-item:focus-within img { transform: scale(1.07); }
+      .g-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; color: #fff; font-size: 15px; font-weight: 500; background: linear-gradient(to top, rgba(24,18,12,.75), transparent); opacity: 0; transform: translateY(8px); transition: all .35s ease; }
+      .g-item:hover figcaption, .g-item:focus-within figcaption { opacity: 1; transform: none; }
+      @media (hover: none) { .g-item figcaption { opacity: 1; transform: none; } }
+
+      /* Visit */
+      .visit-grid { margin-top: 48px; display: grid; gap: 32px; }
+      @media (min-width: 1024px) { .visit-grid { grid-template-columns: 2fr 3fr; } }
+      .col-stack { display: flex; flex-direction: column; gap: 32px; }
+      .card { background: var(--surface); border-radius: 8px; padding: 28px; box-shadow: 0 2px 10px rgba(43,38,34,.05); }
+      .card h3 { font-size: 24px; font-weight: 600; }
+      .hours-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+      .hours-row:last-child { border-bottom: none; }
+      .hours-row .v { font-weight: 500; }
+      .contact-list { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-weight: 300; }
+      .contact-list li { display: flex; gap: 12px; }
+      .contact-list svg { flex-shrink: 0; margin-top: 2px; color: var(--accent); }
+      .contact-list a { text-decoration: underline dotted; text-underline-offset: 4px; }
+      .map-frame { border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(43,38,34,.05); }
+      #visit-map { width: 100%; height: 300px; }
+      @media (min-width: 640px) { #visit-map { height: 340px; } }
+      .visit-fallback img { width: 100%; height: auto; display: block; }
+      .visit-fallback .attr { display: block; padding: 8px 12px; font-size: 12px; color: var(--ink-soft); background: var(--surface); }
+      form.msg { margin-top: 20px; display: grid; gap: 16px; }
+      @media (min-width: 640px) { form.msg { grid-template-columns: 1fr 1fr; } form.msg .full { grid-column: span 2; } }
+      form.msg label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+      form.msg input, form.msg textarea { width: 100%; border-radius: 6px; padding: 10px 16px; font-size: 16px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+      form.msg input:focus, form.msg textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      #form-note { margin-top: 16px; border-radius: 6px; padding: 12px 16px; font-size: 15px; background: rgba(62,124,79,.12); border: 1px solid rgba(62,124,79,.4); }
+      #form-note[hidden] { display: none; }
+      #form-note .order-actions { margin-top: 12px; }
+      #form-note .btn { font-size: 15px; padding: 9px 20px; }
+      #order { scroll-margin-top: 96px; }
+
+      /* Footer */
+      footer { background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+      .footer-grid { padding: 56px 0; display: grid; gap: 40px; }
+      @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
+      .footer-brand { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 600; }
+      .f-head { font-weight: 600; letter-spacing: .06em; font-size: 14px; text-transform: uppercase; }
+      .f-links { list-style: none; margin: 16px 0 0; padding: 0; font-weight: 300; }
+      .f-links a { display: inline-block; padding: 6px 0; text-decoration: none; }
+      .f-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+      .f-hours { list-style: none; margin: 16px 0 0; padding: 0; font-weight: 300; font-size: 15px; display: flex; flex-direction: column; gap: 8px; }
+      .f-hours li { display: flex; justify-content: space-between; gap: 24px; }
+      .copyright { border-top: 1px solid var(--line); }
+      .copyright p { padding: 20px; font-size: 14px; color: var(--ink-soft); font-weight: 300; text-align: center; }
+      @media (min-width: 640px) { .copyright p { text-align: left; padding-left: 32px; } }
+
+      /* Experience: quiz, brew timer, café music, bean journey */
+      .exp-grid { margin-top: 48px; display: grid; gap: 24px; }
+      @media (min-width: 900px) { .exp-grid { grid-template-columns: 1fr 1fr; } .exp-wide { grid-column: span 2; } }
+      .exp-card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 28px 24px; box-shadow: 0 2px 10px rgba(43,38,34,.05); }
+      @media (min-width: 640px) { .exp-card { padding: 36px; } }
+      .exp-head { display: flex; align-items: flex-start; gap: 16px; }
+      .exp-icon { flex-shrink: 0; width: 48px; height: 48px; border-radius: 999px; background: var(--surface-2); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+      .exp-head h3 { font-size: 26px; font-weight: 600; line-height: 1.2; }
+      .exp-head p { margin-top: 4px; color: var(--ink-soft); font-weight: 300; font-size: 15px; }
+      .exp-num { margin-left: auto; flex-shrink: 0; white-space: nowrap; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 20px; color: var(--accent); opacity: .65; }
+
+      /* Quiz */
+      .quiz-progress { margin-top: 28px; display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+      .quiz-bar { flex: 1; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+      .quiz-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .4s ease; }
+      .quiz-q { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 600; margin-top: 20px; }
+      .quiz-opts { margin-top: 18px; display: grid; gap: 12px; }
+      @media (min-width: 640px) { .quiz-opts { grid-template-columns: 1fr 1fr; } }
+      .quiz-opt { text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; cursor: pointer; color: var(--ink); transition: border-color .2s ease, background .2s ease; }
+      .quiz-opt:hover, .quiz-opt:focus-visible { border-color: var(--accent); background: var(--surface-2); }
+      .quiz-opt .t { display: block; font-weight: 600; font-size: 16px; }
+      .quiz-opt .d { display: block; margin-top: 2px; font-weight: 300; font-size: 14px; color: var(--ink-soft); }
+      .quiz-back { margin-top: 18px; background: none; border: none; color: var(--accent); font-weight: 500; font-size: 15px; cursor: pointer; padding: 6px 0; }
+      .quiz-result { margin-top: 24px; background: var(--surface-2); border-radius: 8px; padding: 28px 24px; text-align: center; animation: fadeIn .4s ease; }
+      .quiz-result .match-label { letter-spacing: .22em; text-transform: uppercase; font-size: 12px; font-weight: 600; color: var(--accent); }
+      .quiz-result h4 { font-family: 'Playfair Display', Georgia, serif; font-size: 34px; font-weight: 600; margin: 8px 0 0; }
+      .quiz-result .price { font-weight: 600; color: var(--accent); margin-top: 4px; }
+      .quiz-result p.desc { margin: 12px auto 0; max-width: 440px; font-weight: 300; color: var(--ink-soft); }
+      .quiz-result .ctas { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+      .btn-ghost { background: none; border: 1px solid var(--accent); color: var(--accent); }
+      [hidden] { display: none !important; }
+
+      /* Brew timer */
+      .method-tabs { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .method-btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+      .timer-main { margin-top: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+      .timer-ring { position: relative; width: 196px; height: 196px; }
+      .timer-ring svg { transform: rotate(-90deg); }
+      .timer-ring .track { stroke: var(--surface-2); }
+      .timer-ring .prog { stroke: var(--accent); transition: stroke-dashoffset .25s linear; }
+      .timer-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .timer-time { font-family: 'Playfair Display', Georgia, serif; font-size: 46px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+      .timer-total { margin-top: 6px; font-size: 14px; color: var(--ink-soft); font-weight: 300; }
+      .timer-step-now { margin-top: 20px; font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 600; min-height: 30px; }
+      .timer-step-detail { margin-top: 4px; color: var(--ink-soft); font-weight: 300; max-width: 400px; min-height: 50px; }
+      .timer-controls { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+      .brew-steps { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+      .brew-steps li { display: flex; gap: 14px; padding: 11px 8px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); font-weight: 300; border-radius: 4px; }
+      .brew-steps .at { font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; min-width: 44px; }
+      .brew-steps li.active { background: var(--surface-2); color: var(--ink); font-weight: 500; }
+      .brew-steps li.done { opacity: .55; }
+      .brew-steps li.done .at::after { content: ' ✓'; }
+
+      /* Café music player */
+      .music-now { margin-top: 24px; display: flex; align-items: center; gap: 18px; background: var(--surface-2); border-radius: 8px; padding: 18px; }
+      .vinyl { position: relative; flex-shrink: 0; width: 72px; height: 72px; border-radius: 999px; background: repeating-radial-gradient(circle, #2B2622 0 2px, #3A332C 2px 4px); box-shadow: 0 8px 18px rgba(43,38,34,.28); animation: vinylSpin 7s linear infinite; animation-play-state: paused; }
+      .vinyl::after { content: ''; position: absolute; inset: 24px; border-radius: 999px; background: var(--accent); border: 2px solid var(--surface-2); }
+      .music-now.playing .vinyl { animation-play-state: running; }
+      @keyframes vinylSpin { to { transform: rotate(360deg); } }
+      .music-now .meta { min-width: 0; }
+      .music-now .now-label { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+      .music-now .now-title { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 600; line-height: 1.2; margin-top: 2px; }
+      .music-now .now-style { font-size: 14px; font-weight: 300; color: var(--ink-soft); }
+      .music-eq { display: none; align-items: flex-end; gap: 3px; height: 20px; margin-left: auto; flex-shrink: 0; }
+      .music-eq i { width: 4px; background: var(--accent); border-radius: 2px; animation: eqBounce 1s ease-in-out infinite; }
+      .music-eq i:nth-child(1) { height: 60%; } .music-eq i:nth-child(2) { height: 100%; animation-delay: .18s; }
+      .music-eq i:nth-child(3) { height: 45%; animation-delay: .36s; } .music-eq i:nth-child(4) { height: 80%; animation-delay: .1s; }
+      @keyframes eqBounce { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+      .music-now.playing .music-eq { display: flex; }
+      .music-controls { margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+      .music-skip { width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: border-color .2s ease; }
+      .music-skip:hover, .music-skip:focus-visible { border-color: var(--accent); }
+      .music-play { width: 64px; height: 64px; border-radius: 999px; border: none; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 22px rgba(43,38,34,.22); transition: opacity .2s ease; }
+      .music-play:hover { opacity: .92; }
+      .track-list { margin-top: 22px; display: grid; gap: 12px; }
+      .track-btn { display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; cursor: pointer; color: var(--ink); transition: border-color .2s ease, background .2s ease; }
+      .track-btn:hover, .track-btn:focus-visible { border-color: var(--accent); }
+      .track-btn .n { flex-shrink: 0; width: 34px; height: 34px; border-radius: 999px; background: var(--surface-2); color: var(--accent); font-weight: 600; display: flex; align-items: center; justify-content: center; }
+      .track-btn .t { display: block; font-weight: 600; font-size: 16px; }
+      .track-btn .d { display: block; font-weight: 300; font-size: 14px; color: var(--ink-soft); }
+      .track-btn .state { margin-left: auto; flex-shrink: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+      .track-btn[aria-current="true"] { background: var(--surface-2); border-color: var(--accent); }
+      .track-btn[aria-current="true"] .n { background: var(--accent); color: var(--accent-ink); }
+      .track-btn[aria-current="true"] .state { color: var(--accent); }
+      .music-volume { margin-top: 20px; display: flex; align-items: center; gap: 14px; font-size: 14px; font-weight: 500; color: var(--ink-soft); }
+      .music-volume svg { flex-shrink: 0; color: var(--accent); }
+      .music-volume input[type="range"] { flex: 1; accent-color: var(--accent); min-height: 44px; }
+      .music-note { margin-top: 6px; font-size: 14px; font-weight: 300; color: var(--ink-soft); }
+      .music-pill { position: fixed; left: 16px; z-index: 60; display: none; align-items: center; gap: 12px; max-width: min(92vw, 400px); padding: 8px 8px 8px 18px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 14px 34px rgba(43,38,34,.22); bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      .music-pill.show { display: flex; animation: pillIn .35s ease; }
+      @keyframes pillIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .music-pill .music-eq { margin-left: 0; height: 16px; }
+      .music-pill.playing .music-eq { display: flex; }
+      .music-pill .pill-title { font-size: 15px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .music-mute { flex-shrink: 0; width: 44px; height: 44px; border-radius: 999px; border: none; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity .2s ease; }
+      .music-mute:hover { opacity: .92; }
+
+      /* Bean journey */
+      .journey-grid { margin-top: 28px; display: grid; gap: 24px; }
+      @media (min-width: 900px) { .journey-grid { grid-template-columns: 3fr 2fr; align-items: start; } }
+      #journey-map { height: 340px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+      @media (min-width: 900px) { #journey-map { height: 460px; } }
+      .journey-fallback img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+      .journey-fallback .attr { display: inline-block; margin-top: 8px; font-size: 12px; color: var(--ink-soft); }
+      .pin { width: 30px; height: 30px; border-radius: 999px; background: var(--accent); color: #fff; font-family: 'Jost', sans-serif; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-shadow: 0 4px 12px rgba(43,38,34,.35); cursor: pointer; }
+      .pin--on { background: #2B2622; transform: scale(1.18); }
+      .journey-steps { display: grid; gap: 12px; }
+      .journey-step { display: flex; gap: 16px; width: 100%; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 18px; cursor: pointer; color: var(--ink); transition: border-color .2s ease, background .2s ease; }
+      .journey-step:hover, .journey-step:focus-visible { border-color: var(--accent); }
+      .journey-step.map-selected { background: var(--surface-2); border-color: var(--accent); }
+      .journey-step .n { flex-shrink: 0; width: 34px; height: 34px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; display: flex; align-items: center; justify-content: center; }
+      .journey-step .t { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 600; }
+      .journey-step .place { display: block; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-top: 2px; }
+      .journey-step .d { display: block; margin-top: 6px; font-weight: 300; font-size: 15px; color: var(--ink-soft); }
+
+      /* ===== Handmade treatment =====
+         Like the owner made this page themselves: handwritten notes in the
+         margins, polaroids taped to the wall, a chalkboard special, sticky
+         notes and stamp badges, all on slightly grainy paper. */
+      :root {
+        --hand: 'Caveat', 'Segoe Script', cursive;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+        --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' viewBox='0 0 40 10'%3E%3Cpath d='M1 6 Q 6 1 11 6 T 21 6 T 31 6 T 41 6' fill='none' stroke='%23A9764F' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+        --polaroid: #FFFDF7;
+        --polaroid-ink: #453A2C;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10' viewBox='0 0 40 10'%3E%3Cpath d='M1 6 Q 6 1 11 6 T 21 6 T 31 6 T 41 6' fill='none' stroke='%23C9AE8C' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+        }
+      }
+      body { background-image: var(--grain); }
+      .band { background-color: var(--surface-2); background-image: var(--grain); }
+      ::selection { background: #F2D492; color: #2B2622; }
+      :focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+
+      /* Handwritten accents */
+      .hand { font-family: var(--hand); }
+      .kicker {
+        font-family: var(--hand); font-size: 27px; font-weight: 600;
+        letter-spacing: .01em; text-transform: none;
+        display: block; width: fit-content; transform: rotate(-1.2deg);
+      }
+      .center .kicker { margin-left: auto; margin-right: auto; }
+      .chalkboard.reveal.in { animation: fadeIn .7s ease; }
+      .h2 { display: inline-block; position: relative; padding-bottom: 16px; }
+      .h2::after {
+        content: ''; position: absolute; left: 2px; right: 2px; bottom: 0; height: 9px;
+        background-image: var(--squiggle); background-repeat: repeat-x;
+        background-position: left center; background-size: auto 9px; opacity: .85;
+      }
+      .brand em, .footer-brand em { font-family: var(--hand); font-size: 1.3em; font-weight: 700; }
+      .hero .est {
+        font-family: var(--hand); font-size: 26px; font-weight: 600;
+        letter-spacing: .02em; text-transform: none; transform: rotate(-1deg);
+      }
+      .hero .tagline {
+        font-family: var(--hand); font-style: normal; font-weight: 600;
+        font-size: 38px; transform: rotate(-1deg);
+      }
+      @media (min-width: 640px) { .hero .tagline { font-size: 44px; } }
+      .hero-note {
+        font-family: var(--hand); font-size: 26px; font-weight: 500;
+        color: #F3E7D3; margin-top: 26px; transform: rotate(-1deg);
+      }
+      .exp-num { font-family: var(--hand); font-style: normal; font-size: 27px; font-weight: 600; opacity: .8; transform: rotate(-2deg); }
+      .menu-item .price { font-family: var(--hand); font-size: 24px; font-weight: 700; }
+      .menu-ps {
+        font-family: var(--hand); font-size: 25px; font-weight: 500;
+        color: var(--accent); text-align: center; margin-top: 18px; transform: rotate(-.6deg);
+      }
+      .footer-hand {
+        font-family: var(--hand); font-size: 25px; font-weight: 500;
+        color: var(--accent); margin-top: 18px; transform: rotate(-1deg);
+      }
+
+      /* Stamp badges */
+      .stamp {
+        display: inline-block; margin-top: 30px; padding: 6px 16px 4px;
+        font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+        border: 2.5px solid currentColor; border-radius: 4px;
+        transform: rotate(-4deg); opacity: .88;
+      }
+      .stamp-light { color: #F3E7D3; }
+
+      /* Buttons & cards: slightly wobbly, hand-drawn edges */
+      .btn {
+        border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+        box-shadow: 2px 3px 0 rgba(43,38,34,.18);
+      }
+      .btn:active { transform: translate(1px, 2px); box-shadow: 1px 1px 0 rgba(43,38,34,.18); }
+      .card, .exp-card, .menu-panel {
+        border: 1.5px solid var(--line);
+        border-radius: 16px 5px 18px 6px / 6px 18px 5px 16px;
+        box-shadow: 3px 4px 0 rgba(43,38,34,.08);
+      }
+      .exp-card:nth-child(odd) { transform: rotate(-.3deg); }
+      .exp-card:nth-child(even) { transform: rotate(.3deg); }
+      .exp-card.reveal.in { animation: fadeIn .7s ease; }
+      .tab-btn { border-radius: 225px 16px 255px 16px / 16px 255px 16px 225px; }
+      .tab-btn[aria-selected="true"], .method-btn[aria-pressed="true"] { transform: rotate(-1deg); }
+      .quiz-opt, .track-btn, .journey-step {
+        border-radius: 14px 4px 16px 5px / 5px 16px 4px 14px;
+      }
+      .quiz-result { border-radius: 16px 5px 18px 6px / 6px 18px 5px 16px; transform: rotate(-.4deg); }
+      form.msg input, form.msg textarea { border-radius: 12px 4px 14px 5px / 5px 14px 4px 12px; }
+      footer { border-top: 2px dashed var(--line); }
+
+      /* Sticky-note highlights */
+      .highlight {
+        position: relative; color: #43392A;
+        border-radius: 3px 10px 4px 12px / 12px 4px 10px 3px;
+        box-shadow: 2px 4px 10px rgba(43,38,34,.14);
+        padding-top: 22px;
+      }
+      .highlight:nth-child(1) { background: #FFF1B8; transform: rotate(-1.4deg); }
+      .highlight:nth-child(2) { background: #FFE3D3; transform: rotate(.8deg); }
+      .highlight:nth-child(3) { background: #E2EFD9; transform: rotate(-.6deg); }
+      .highlight svg { color: #8A5A33; }
+      .highlight .d { color: #6B5D4A; }
+      .highlight::before, .owner-note::before {
+        content: ''; position: absolute; top: -11px; left: 50%; z-index: 2;
+        width: 72px; height: 22px;
+        background: rgba(240,220,160,.72);
+        border-left: 2px dashed rgba(160,130,80,.35);
+        border-right: 2px dashed rgba(160,130,80,.35);
+        box-shadow: 0 1px 3px rgba(43,38,34,.12);
+        transform: translateX(-50%) rotate(-3deg);
+      }
+
+      /* A note from the owner, taped into the About section */
+      .owner-note {
+        position: relative; margin-top: 40px; padding: 26px 28px 20px;
+        background: #FFF7D6; color: #43392A;
+        border-radius: 3px 12px 4px 14px / 14px 4px 12px 3px;
+        box-shadow: 2px 5px 14px rgba(43,38,34,.16);
+        transform: rotate(-.8deg);
+      }
+      .owner-note p {
+        font-family: var(--hand); font-size: 26px; font-weight: 500; line-height: 1.3;
+      }
+      .owner-note p + p { margin-top: 10px; }
+      .owner-note .sign { font-size: 27px; font-weight: 700; text-align: right; transform: rotate(-1.5deg); }
+
+      /* Chalkboard special on the menu */
+      .chalkboard {
+        position: relative; max-width: 620px; margin: 44px auto 0;
+        padding: 30px 34px 26px; text-align: center; color: #F4EFE3;
+        background:
+          radial-gradient(ellipse 60% 45% at 22% 30%, rgba(255,255,255,.07), transparent 70%),
+          radial-gradient(ellipse 50% 40% at 80% 75%, rgba(255,255,255,.05), transparent 70%),
+          #2E3833;
+        border: 9px solid #7A5A3A;
+        border-radius: 6px 14px 7px 16px / 16px 7px 14px 6px;
+        box-shadow: 4px 6px 0 rgba(43,38,34,.16), inset 0 0 0 2px rgba(244,239,227,.28);
+        transform: rotate(-.7deg);
+      }
+      .chalkboard .chalk-title {
+        font-family: var(--hand); font-size: 34px; font-weight: 700; line-height: 1.1;
+        color: #F7DFA7; transform: rotate(-1deg);
+      }
+      .chalkboard .chalk-line {
+        font-family: var(--hand); font-size: 27px; font-weight: 500; line-height: 1.3; margin-top: 8px;
+      }
+      .chalkboard .chalk-div {
+        width: 150px; height: 9px; margin: 14px auto 4px;
+        background-image: var(--squiggle); background-repeat: repeat-x;
+        background-size: auto 9px; opacity: .7;
+      }
+
+      /* About photo as a taped polaroid */
+      .about-polaroid {
+        position: relative; margin: 0; padding: 14px 14px 8px;
+        background: var(--polaroid);
+        border-radius: 3px;
+        box-shadow: 0 16px 34px rgba(43,38,34,.22);
+        transform: rotate(-1.6deg);
+      }
+      .about-polaroid::before {
+        content: ''; position: absolute; top: -13px; left: 50%; z-index: 2;
+        width: 110px; height: 28px;
+        background: rgba(240,220,160,.75);
+        border-left: 2px dashed rgba(160,130,80,.35);
+        border-right: 2px dashed rgba(160,130,80,.35);
+        box-shadow: 0 1px 3px rgba(43,38,34,.14);
+        transform: translateX(-50%) rotate(-4deg);
+      }
+      .about-polaroid .about-photo { border-radius: 2px; box-shadow: none; }
+      .about-polaroid figcaption {
+        font-family: var(--hand); font-size: 26px; font-weight: 600;
+        color: var(--polaroid-ink); text-align: center; padding: 12px 6px 8px;
+        transform: rotate(-.6deg);
+      }
+
+      /* Gallery as polaroids pinned up on the wall */
+      .gallery-grid { gap: 34px 22px; margin-top: 58px; }
+      @media (min-width: 640px) { .gallery-grid { gap: 40px 28px; } }
+      .g-item {
+        overflow: visible; padding: 12px 12px 6px;
+        background: var(--polaroid); border-radius: 3px;
+        box-shadow: 0 12px 26px rgba(43,38,34,.18);
+        transition: transform .35s ease, box-shadow .35s ease;
+      }
+      .g-item:nth-child(1) { transform: rotate(-2deg); }
+      .g-item:nth-child(2) { transform: rotate(1.6deg); }
+      .g-item:nth-child(3) { transform: rotate(-1.1deg); }
+      .g-item:nth-child(4) { transform: rotate(2deg); }
+      .g-item:nth-child(5) { transform: rotate(-1.6deg); }
+      .g-item:nth-child(6) { transform: rotate(1.2deg); }
+      .g-item:hover, .g-item:focus-within {
+        transform: rotate(0deg) translateY(-4px);
+        box-shadow: 0 20px 36px rgba(43,38,34,.24); z-index: 3;
+      }
+      .g-item.reveal.in { animation: fadeIn .7s ease; }
+      .g-item::before {
+        content: ''; position: absolute; top: -12px; left: 50%; z-index: 2;
+        width: 92px; height: 25px;
+        background: rgba(240,220,160,.75);
+        border-left: 2px dashed rgba(160,130,80,.35);
+        border-right: 2px dashed rgba(160,130,80,.35);
+        box-shadow: 0 1px 3px rgba(43,38,34,.14);
+        transform: translateX(-50%) rotate(-3deg);
+      }
+      .g-item:nth-child(even)::before { transform: translateX(-50%) rotate(3.5deg); }
+      .g-item img { border-radius: 2px; }
+      .g-item:hover img, .g-item:focus-within img { transform: none; }
+      .g-item figcaption {
+        position: static; padding: 12px 4px 10px;
+        font-family: var(--hand); font-size: 25px; font-weight: 600; line-height: 1.15;
+        color: var(--polaroid-ink); text-align: center;
+        background: none; opacity: 1; transform: rotate(-.5deg);
+      }
+      .g-item:nth-child(even) figcaption { transform: rotate(.6deg); }
+
+
+      /* ===== Clean & polished =====
+         The handmade treatment, toned right down: no paper grain, no tape,
+         no squiggles, nothing rotated. Only the owner's note and the
+         chalkboard keep a light handwritten touch, neat and tidy. */
+      body, .band { background-image: none; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .kicker {
+        font-family: inherit; font-size: 13px; font-weight: 600;
+        letter-spacing: .25em; text-transform: uppercase; transform: none;
+      }
+      .h2 { padding-bottom: 0; }
+      .h2::after { display: none; }
+      .brand em, .footer-brand em { font-family: inherit; font-size: 1em; font-weight: 500; }
+      .hero .est {
+        font-family: inherit; font-size: 13px; font-weight: 500;
+        letter-spacing: .3em; text-transform: uppercase; transform: none;
+      }
+      .hero .tagline {
+        font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+        font-weight: 500; font-size: 22px; transform: none;
+      }
+      @media (min-width: 640px) { .hero .tagline { font-size: 24px; } }
+      .hero-note { font-family: inherit; font-size: 16px; font-weight: 300; transform: none; }
+      .exp-num {
+        font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+        font-size: 20px; font-weight: 500; opacity: .65; transform: none;
+      }
+      .menu-item .price { font-family: inherit; font-size: 17px; font-weight: 500; }
+      .menu-ps, .footer-hand {
+        font-family: inherit; font-size: 16px; font-weight: 400; transform: none;
+      }
+      .btn { border-radius: 999px; box-shadow: none; }
+      .btn:active { transform: none; box-shadow: none; }
+      .header-cta { box-shadow: 0 8px 20px rgba(0,0,0,.18); }
+      .card, .exp-card, .menu-panel {
+        border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(43,38,34,.05);
+      }
+      .exp-grid .exp-card { transform: none; }
+      .tab-btn { border-radius: 999px; }
+      .tab-btn[aria-selected="true"], .method-btn[aria-pressed="true"] { transform: none; }
+      .quiz-opt, .track-btn, .journey-step { border-radius: 10px; }
+      .quiz-result { border-radius: 12px; transform: none; }
+      form.msg input, form.msg textarea { border-radius: 8px; }
+      footer { border-top: 1px solid var(--line); }
+      .highlights .highlight {
+        background: var(--surface-2); color: var(--ink); transform: none;
+        border-radius: 12px; box-shadow: none; padding: 20px 10px 16px;
+      }
+      .highlight svg { color: var(--accent); }
+      .highlight .d { color: var(--ink-soft); }
+      .highlight::before, .owner-note::before,
+      .about-polaroid::before, .g-item::before { display: none; }
+      .owner-note {
+        transform: none; border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(43,38,34,.08); padding: 24px 28px 20px;
+      }
+      .owner-note .sign { transform: none; }
+      .chalkboard {
+        transform: none; border-width: 6px; border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(43,38,34,.14), inset 0 0 0 2px rgba(244,239,227,.28);
+      }
+      .chalkboard .chalk-title { transform: none; }
+      .about-polaroid {
+        transform: none; padding: 12px 12px 4px; border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(43,38,34,.16);
+      }
+      .about-polaroid .about-photo { border-radius: 8px; }
+      .about-polaroid figcaption {
+        font-family: inherit; font-size: 15px; font-weight: 400;
+        color: var(--ink-soft); transform: none; padding: 12px 6px 10px;
+      }
+      .gallery-grid { gap: 20px 16px; margin-top: 48px; }
+      @media (min-width: 640px) { .gallery-grid { gap: 24px; } }
+      .gallery-grid .g-item {
+        transform: none; padding: 10px 10px 2px; border-radius: 12px;
+        box-shadow: 0 6px 18px rgba(43,38,34,.12);
+      }
+      .g-item:hover, .g-item:focus-within {
+        transform: translateY(-3px); box-shadow: 0 14px 28px rgba(43,38,34,.18);
+      }
+      .g-item img { border-radius: 8px; }
+      .gallery-grid .g-item figcaption {
+        font-family: inherit; font-size: 15px; font-weight: 500;
+        color: var(--polaroid-ink); transform: none; padding: 12px 4px 10px;
+      }
+
+      /* ===== Responsive layout: phone · tablet · laptop =====
+         Layout-only rules. Breakpoints: phone up to 639px, large phone /
+         small tablet 640–859px (hamburger nav), tablet 860–1023px
+         (full nav, roomier grids), laptop 1024px and up. */
+
+      /* Nothing may push the page sideways, at any width. */
+      html, body { overflow-x: clip; }
+      img, video, svg { max-width: 100%; }
+      .wrap { width: 100%; }
+      .about-grid > *, .exp-grid > *, .visit-grid > *, .footer-grid > *,
+      .journey-grid > *, .gallery-grid > *, .col-stack > * { min-width: 0; }
+      h1, h2, h3, p, li, a, button, span { overflow-wrap: break-word; }
+      .btn { max-width: 100%; text-align: center; }
+      .kicker { max-width: 100%; }
+      .track-btn > span, .journey-step > span, .contact-list li > * { min-width: 0; }
+      .contact-list a { overflow-wrap: anywhere; }
+      .hours-row { gap: 16px; }
+      .hours-row .v { text-align: right; }
+      .music-pill { max-width: min(400px, calc(100vw - 32px)); }
+      .music-pill .pill-title { min-width: 0; }
+      #visit-map, #journey-map { width: 100%; max-width: 100%; }
+      .visit-fallback img, .journey-fallback img { max-width: 100%; height: auto; }
+
+      /* Header: full nav only once brand + links + Order button truly fit;
+         below that the hamburger takes over (phones and portrait tablets). */
+      #site-header .bar { gap: 16px; }
+      .brand { white-space: nowrap; }
+      #mobile-menu { max-height: calc(100dvh - 72px); overflow-y: auto; }
+      #mobile-menu nav a.mlink { display: flex; align-items: center; min-height: 48px; }
+      @media (max-width: 859px) {
+        .main-nav { display: none; }
+        .burger { display: inline-flex; flex-shrink: 0; }
+      }
+      @media (min-width: 860px) {
+        .main-nav { display: flex; }
+        .burger { display: none; }
+        #mobile-menu, #mobile-menu.open { display: none; }
+      }
+      @media (min-width: 860px) and (max-width: 1100px) {
+        .brand { font-size: 22px; }
+        .main-nav { gap: 18px; font-size: 14px; }
+        .header-cta { padding-left: 20px; padding-right: 20px; }
+      }
+
+      /* Hero: video and copy fit short and narrow screens; the pause
+         button stays reachable without covering the order buttons. */
+      .hero { min-height: 92svh; }
+      .hero .inner { padding-bottom: 104px; }
+      .hero-video-ui { right: 16px; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+      @media (max-width: 560px) {
+        .hero-video-caption { display: none; }
+        .hero .est { letter-spacing: .22em; }
+      }
+      @media (max-height: 500px) and (orientation: landscape) {
+        .hero { min-height: 100svh; }
+        .hero .inner { padding-top: 96px; padding-bottom: 76px; }
+        .hero h1 { font-size: 2.6rem; }
+      }
+
+      /* Menu: two columns only from 900px up — below that each dish gets
+         the full width so photo, name, price and description stay roomy. */
+      @media (max-width: 899px) {
+        .menu-panel.active { display: block; }
+        .menu-panel .menu-item:nth-last-child(2) { border-bottom: 1px dashed var(--line); }
+        .menu-panel .menu-item:last-child { border-bottom: none; }
+      }
+      @media (min-width: 640px) and (max-width: 899px) {
+        .menu-panel { padding: 8px 32px; }
+        .menu-photo { width: 96px; height: 96px; }
+      }
+
+      /* Gallery uses the tablet width with three columns. */
+      @media (min-width: 768px) and (max-width: 1023px) {
+        .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .g-item img { height: 220px; }
+        #visit-map { height: 360px; }
+        #journey-map { height: 380px; }
+      }
+
+      /* Footer: brand spans the top on small tablets, three columns
+         only once each column is wide enough for the hours + buttons. */
+      @media (min-width: 640px) and (max-width: 899px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+        .footer-grid > div:first-child { grid-column: span 2; }
+      }
+      @media (min-width: 900px) {
+        .footer-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      /* Laptop and up: a little more air between the split columns. */
+      @media (min-width: 1024px) {
+        .about-grid { gap: 56px; }
+        .visit-grid { gap: 40px; }
+        .hero .inner { padding-bottom: 88px; }
+      }
+
+      /* Phones */
+      @media (max-width: 639px) {
+        .section { padding: 64px 0; }
+        .h2 { font-size: 2rem; }
+        .kicker { font-size: 12px; letter-spacing: .18em; }
+        .about-grid { gap: 36px; }
+        .about-photo { height: auto; aspect-ratio: 4 / 3; }
+        .owner-note { padding: 20px 20px 16px; }
+        .owner-note p { font-size: 23px; }
+        .highlights { gap: 10px; }
+        .highlights .highlight { padding: 16px 6px 12px; }
+        .highlight .t { font-size: 14px; }
+        .highlight .d { font-size: 13px; }
+        .chalkboard { padding: 24px 20px 20px; border-width: 5px; }
+        .chalkboard .chalk-title { font-size: 30px; }
+        .chalkboard .chalk-line { font-size: 24px; }
+        .tabs { gap: 8px; }
+        .tab-btn { flex: 1 1 0; padding: 10px 8px; font-size: 15px; }
+        .menu-panel { padding: 4px 20px; }
+        .menu-item { padding: 18px 0; }
+        .menu-item.has-photo { gap: 14px; }
+        .menu-photo { width: 80px; height: 80px; }
+        .menu-item h3 { font-size: 18px; }
+        .exp-card { padding: 24px 20px; }
+        .exp-head { gap: 12px; }
+        .exp-icon { width: 44px; height: 44px; }
+        .exp-head h3 { font-size: 23px; }
+        .exp-num { font-size: 17px; }
+        .quiz-q { font-size: 22px; }
+        .method-tabs .tab-btn { padding-left: 12px; padding-right: 12px; }
+        .timer-ring { width: min(196px, 62vw); height: auto; aspect-ratio: 1; }
+        .timer-ring svg { width: 100%; height: 100%; display: block; }
+        .brew-steps li { gap: 10px; padding-left: 4px; padding-right: 4px; }
+        .brew-steps .at { min-width: 40px; }
+        .music-now { padding: 14px; gap: 14px; }
+        .vinyl { width: 60px; height: 60px; }
+        .vinyl::after { inset: 20px; }
+        .music-now .now-title { font-size: 21px; }
+        .track-btn { padding: 14px; gap: 12px; }
+        .music-volume input[type="range"] { min-width: 0; }
+        #journey-map { height: 300px; }
+        .journey-step { padding: 16px; gap: 12px; }
+        .gallery-grid { gap: 14px; }
+        .g-item { padding: 8px 8px 2px; }
+        .g-item img { height: clamp(150px, 42vw, 208px); }
+        .gallery-grid .g-item figcaption { font-size: 14px; padding: 10px 2px 8px; }
+        .card { padding: 24px 20px; }
+        form.msg .btn { width: 100%; }
+        .footer-grid { padding: 44px 0; gap: 32px; }
+        /* Order / call / text / WhatsApp buttons share the row evenly
+           instead of wrapping into ragged widths. */
+        .order-actions .btn, .quiz-result .ctas .btn { flex: 1 1 42%; padding-left: 14px; padding-right: 14px; white-space: nowrap; }
+        .order-actions .btn svg, .quiz-result .ctas .btn svg { flex-shrink: 0; }
+        #mobile-menu .order-actions .btn { flex: none; width: 100%; }
+        .hero .ctas .order-actions .btn-accent { flex-basis: 100%; }
+      }
+
+      /* Small phones */
+      @media (max-width: 480px) {
+        .wrap { padding-left: 16px; padding-right: 16px; }
+        .hero .inner { padding-top: 104px; }
+        .hero .tagline { font-size: 20px; }
+        .hero-note { font-size: 15px; }
+        .btn { padding-left: 20px; padding-right: 20px; }
+        .quiz-result { padding: 24px 18px; }
+        .quiz-result h4 { font-size: 30px; }
+        .timer-controls .btn { flex: 1 1 42%; }
+      }
+      @media (max-width: 380px) {
+        .brand { font-size: 21px; }
+        .hero h1 { font-size: 2.35rem; }
+        .menu-panel { padding: 4px 16px; }
+        .menu-item.has-photo { gap: 12px; }
+        .menu-photo { width: 68px; height: 68px; }
+        .menu-item h3 { font-size: 17px; }
+        .track-btn .state { display: none; }
+        .music-eq { display: none !important; }
+        .music-pill .music-eq { display: none !important; }
+      }
+
+      /* Reveal on scroll — content is always visible; the animation only
+         plays as an enhancement when the element enters the viewport. */
+      .reveal.in { animation: fadeUp .7s ease; }
+      @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        .reveal.in { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ===== Header ===== -->
+    <header id="site-header">
+      <div class="wrap">
+        <div class="bar">
+          <a href="#home" class="brand">Mocha <em>&amp;</em> Meadow</a>
+          <nav class="main-nav" aria-label="Main">
+            <a class="nav-link" href="#home">Home</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#menu">Menu</a>
+            <a class="nav-link" href="#experience">Experience</a>
+            <a class="nav-link" href="#gallery">Gallery</a>
+            <a class="nav-link" href="#visit">Visit</a>
+          </nav>
+          <div style="display:flex;align-items:center;gap:12px">
+            <!-- Order Online: scrolls to the order/message form. To use an external ordering page instead, replace href="#order" with that URL (see assets/README.txt). -->
+            <a href="#order" class="btn btn-accent header-cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> Order Online</a>
+            <button id="menu-toggle" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+              <svg id="icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+              <svg id="icon-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu">
+        <nav aria-label="Mobile">
+          <a class="mlink" href="#home">Home</a>
+          <a class="mlink" href="#about">About</a>
+          <a class="mlink" href="#menu">Menu</a>
+          <a class="mlink" href="#experience">Experience</a>
+          <a class="mlink" href="#gallery">Gallery</a>
+          <a class="mlink" href="#visit">Visit</a>
+          <div class="order-actions">
+            <!-- Order Online: scrolls to the order/message form. To use an external ordering page instead, replace href="#order" with that URL (see assets/README.txt). -->
+            <a href="#order" class="btn btn-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> Order Online</a>
+            <a href="tel:+61412345678" class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Call</a>
+            <a href="sms:+61412345678?&body=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg> Text Us (SMS)</a>
+            <a href="https://wa.me/61412345678?text=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-wa-small"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.34-.6.34-1.1.24-1.21-.1-.1-.23-.16-.48-.29z"/></svg> WhatsApp</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ===== Hero ===== -->
+    <section id="home" class="hero">
+      <img class="bg" src="assets/hero.jpg" alt="Inside Mocha & Meadow Café — wooden tables, coffee cups and the espresso bar in warm morning light" />
+      <video class="bg-video" id="hero-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/hero.jpg" aria-hidden="true" tabindex="-1">
+        <source src="assets/latte-art-pour.mp4" type="video/mp4" />
+      </video>
+      <script>
+        /* Start the hero video by itself as soon as it is parsed — no
+           click or tap needed. Setting muted as a property (not just the
+           attribute) is what lets browsers allow the autoplay. */
+        (function () {
+          var v = document.getElementById('hero-video');
+          if (!v) return;
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
+          function go() {
+            if (v.dataset.userPaused === '1') return;
+            v.muted = true;
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+          v.addEventListener('loadeddata', go);
+          v.addEventListener('canplay', go);
+          go();
+        })();
+      </script>
+      <div class="shade"></div>
+      <div class="wrap inner">
+        <p class="est">Melbourne · Est. 2016</p>
+        <h1>Mocha &amp; Meadow Café</h1>
+        <p class="tagline">Warm mochas, meadow-fresh mornings.</p>
+        <p class="sub">Small-batch coffee, an all-day breakfast menu and cakes baked in-house every morning — right in the heart of the city.</p>
+        <p class="hero-note">ps. the corner table gets the best morning sun — get in early!</p>
+        <div class="ctas">
+          <div class="order-actions">
+            <!-- Order Online: scrolls to the order/message form. To use an external ordering page instead, replace href="#order" with that URL (see assets/README.txt). -->
+            <a href="#order" class="btn btn-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> Order Online</a>
+            <a href="tel:+61412345678" class="btn btn-outline-light"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Call</a>
+            <a href="sms:+61412345678?&body=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." class="btn btn-outline-light"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg> Text Us (SMS)</a>
+            <a href="https://wa.me/61412345678?text=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-wa-small btn-wa-small-light"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.34-.6.34-1.1.24-1.21-.1-.1-.23-.16-.48-.29z"/></svg> WhatsApp</a>
+          </div>
+          <a href="#menu" class="btn btn-light">View Menu</a>
+        </div>
+      </div>
+      <div class="hero-video-ui" id="hero-video-ui">
+        <p class="hero-video-caption">Poured fresh, every cup<span>Video: Pexels</span></p>
+        <button type="button" class="hero-video-toggle" id="hero-video-toggle" aria-label="Pause background video" aria-pressed="false">
+          <svg id="hero-icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg id="hero-icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <div class="wrap about-grid">
+        <div class="about-copy reveal">
+          <p class="kicker">Our Story</p>
+          <h2 class="h2">A neighbourhood café, made with care</h2>
+          <p class="body">Mocha &amp; Meadow started in 2016 as a two-table espresso bar with one simple idea: serve coffee we would queue for ourselves. Nearly a decade on, we still bake every cake and scroll in our own kitchen, and still know most of our regulars by name.</p>
+          <p class="body">Our beans come from a local Melbourne roaster and arrive weekly, our sourdough is delivered each morning from a bakery two streets away, and everything on the menu is made to order — never rushed, never reheated.</p>
+          <div class="owner-note">
+            <p>Hi — I opened this place in 2016 with two tables and a second-hand espresso machine that hissed at me every single morning. It still hisses. I&rsquo;ve made my peace with it.</p>
+            <p>If you come in and I&rsquo;m behind the counter, say hello. I probably already know your order — and if I don&rsquo;t, give me a week.</p>
+            <p class="sign">— me, behind the counter</p>
+          </div>
+          <div class="highlights">
+            <div class="highlight">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c5-2.5 8-6.6 8-11.5C20 5.8 16.4 2.5 12 2 7.6 2.5 4 5.8 4 10.5 4 15.4 7 19.5 12 22z"/><path d="M12 22c0-6-1-11-5-15.5M12 22c0-6 1-11 5-15.5"/></svg>
+              <p class="t">Fresh Beans</p>
+              <p class="d">Roasted weekly, ground to order</p>
+            </div>
+            <div class="highlight">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5C4 7 7.6 4.5 12 4.5s8 2.5 8 6c0 .6-.1 1.1-.3 1.7H4.3C4.1 11.6 4 11.1 4 10.5z"/><path d="M4.3 12.2 3 20h18l-1.3-7.8"/><path d="M8.5 8.2c.8-.6 2-.6 2.8 0M13 8.2c.8-.6 2-.6 2.8 0"/></svg>
+              <p class="t">Baked Daily</p>
+              <p class="d">Cakes &amp; pastries from our kitchen</p>
+            </div>
+            <div class="highlight">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle cx="12" cy="19.4" r="1.3" fill="currentColor" stroke="none"/></svg>
+              <p class="t">Free Wi-Fi</p>
+              <p class="d">Settle in, work or unwind</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <figure class="about-polaroid">
+            <img src="assets/about.jpg" alt="Our barista pouring steamed milk at the espresso machine" class="about-photo" loading="lazy" />
+            <figcaption>me at the machine, most mornings</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Menu ===== -->
+    <section id="menu" class="section band">
+      <div class="wrap" style="max-width:896px">
+        <div class="center reveal">
+          <p class="kicker">Eat &amp; Drink</p>
+          <h2 class="h2">The Menu</h2>
+          <p class="soft" style="margin-top:16px;max-width:512px;margin-left:auto;margin-right:auto">Kitchen open all day. Prices in AUD — order online, or ahead by phone or text.</p>
+        </div>
+
+        <div class="chalkboard reveal">
+          <p class="chalk-title">today&rsquo;s special</p>
+          <div class="chalk-div" aria-hidden="true"></div>
+          <p class="chalk-line">Basque cheesecake, $9.50 — came out of the oven at 7 this morning and the top caramelised just right. When it&rsquo;s gone, it&rsquo;s gone!</p>
+        </div>
+
+        <div class="tabs reveal" role="tablist" aria-label="Menu categories">
+          <button class="tab-btn" role="tab" id="tab-breakfast" aria-selected="true" aria-controls="panel-breakfast" data-tab="breakfast">Breakfast</button>
+          <button class="tab-btn" role="tab" id="tab-coffee" aria-selected="false" aria-controls="panel-coffee" data-tab="coffee">Coffee</button>
+          <button class="tab-btn" role="tab" id="tab-desserts" aria-selected="false" aria-controls="panel-desserts" data-tab="desserts">Desserts</button>
+        </div>
+
+        <div id="panel-breakfast" class="menu-panel active" role="tabpanel" aria-labelledby="tab-breakfast">
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-smashed-avo.jpg" alt="Smashed avocado on sourdough topped with a poached egg" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Smashed Avo on Sourdough</h3><span class="price">$18.50</span></div><p>Smashed avocado, poached egg, dukkah and lemon on thick-cut sourdough.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-eggs-benedict.jpg" alt="Eggs Benedict with hollandaise sauce on a plate" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Eggs Benedict</h3><span class="price">$21.00</span></div><p>Poached eggs and leg ham on an English muffin with house hollandaise.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-pancakes.jpg" alt="Stack of buttermilk pancakes with butter, maple syrup and berries" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Buttermilk Pancakes</h3><span class="price">$17.50</span></div><p>Fluffy stack with maple syrup, mascarpone and seasonal berries.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-big-breakfast.jpg" alt="Big breakfast plate with eggs, bacon, mushrooms, tomato and toast" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>The Big Meadow Breakfast</h3><span class="price">$24.00</span></div><p>Eggs any way, bacon, roasted tomato, mushrooms, hash and sourdough.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-bircher.jpg" alt="Bircher muesli bowl with yoghurt, nuts and berries" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Bircher Muesli Bowl</h3><span class="price">$14.50</span></div><p>Overnight oats with grated apple, yoghurt, honey and toasted nuts.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-bacon-egg-roll.jpg" alt="Bacon and egg roll in a toasted bun" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Bacon &amp; Egg Brioche Roll</h3><span class="price">$13.00</span></div><p>Free-range egg, crispy bacon and relish in a toasted brioche bun.</p></div></div>
+        </div>
+
+        <div id="panel-coffee" class="menu-panel" role="tabpanel" aria-labelledby="tab-coffee">
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-flat-white.jpg" alt="Flat white in a white cup with leaf latte art on a saucer" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Flat White</h3><span class="price">$5.00</span></div><p>Double shot with velvety steamed milk — the Melbourne classic.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-cappuccino.jpg" alt="Cappuccino topped with foam dusted with cocoa" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Cappuccino</h3><span class="price">$5.00</span></div><p>Equal parts espresso, steamed milk and airy foam, dusted with cocoa.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-caffe-latte.jpg" alt="Caffè latte in a glass with rosetta latte art" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Caffè Latte</h3><span class="price">$5.50</span></div><p>Smooth and milky with a gentle espresso finish. Oat or soy +$0.50.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-long-black.jpg" alt="Long black coffee in a white cup, seen from above" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Long Black</h3><span class="price">$4.50</span></div><p>Double espresso over hot water — bold, clean and full-flavoured.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-espresso.jpg" alt="Espresso shot in a small glass with golden crema" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Espresso</h3><span class="price">$4.00</span></div><p>A short, intense double shot of our signature house blend.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-iced-latte.jpg" alt="Iced latte in a glass with ice and swirling milk" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Iced Latte</h3><span class="price">$6.50</span></div><p>Double shot over cold milk and ice — made strong, never watery.</p></div></div>
+        </div>
+
+        <div id="panel-desserts" class="menu-panel" role="tabpanel" aria-labelledby="tab-desserts">
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-basque-cheesecake.jpg" alt="Slice of Basque cheesecake with a caramelised top" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Basque Cheesecake</h3><span class="price">$9.50</span></div><p>Caramelised top, creamy centre — baked in-house every morning.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-chocolate-cake.jpg" alt="Slice of rich flourless chocolate cake" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Flourless Chocolate Cake</h3><span class="price">$9.00</span></div><p>Rich dark chocolate, served warm with a dollop of double cream.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-croissant.jpg" alt="Golden, flaky butter croissants" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Butter Croissant</h3><span class="price">$5.50</span></div><p>Flaky, golden and baked fresh daily. Add jam or Nutella +$1.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-cinnamon-scroll.jpg" alt="Cinnamon scroll with vanilla glaze" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Cinnamon Scroll</h3><span class="price">$6.00</span></div><p>Soft brioche swirled with cinnamon and a light vanilla glaze.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-lemon-tart.jpg" alt="Lemon tart with torched meringue peaks" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Lemon Tart</h3><span class="price">$8.50</span></div><p>Sharp lemon curd in a buttery shortcrust shell, torched meringue top.</p></div></div>
+          <div class="menu-item has-photo"><img class="menu-photo" src="assets/menu-banana-bread.jpg" alt="Thick slices of toasted banana bread" width="480" height="480" loading="lazy" /><div class="menu-text"><div class="row"><h3>Toasted Banana Bread</h3><span class="price">$6.50</span></div><p>Thick-sliced, toasted and served with espresso butter.</p></div></div>
+        </div>
+
+        <div class="menu-cta">
+          <div class="order-actions center">
+            <!-- Order Online: scrolls to the order/message form. To use an external ordering page instead, replace href="#order" with that URL (see assets/README.txt). -->
+            <a href="#order" class="btn btn-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> Order Online</a>
+            <a href="tel:+61412345678" class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Call</a>
+            <a href="sms:+61412345678?&body=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20order%20ahead%20for%20pickup." class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg> Text Us (SMS)</a>
+            <a href="https://wa.me/61412345678?text=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20order%20ahead%20for%20pickup." target="_blank" rel="noopener" class="btn btn-wa-small"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.34-.6.34-1.1.24-1.21-.1-.1-.23-.16-.48-.29z"/></svg> WhatsApp</a>
+          </div>
+        </div>
+        <p class="menu-ps">psst — the cinnamon scrolls sell out fast on Saturdays</p>
+      </div>
+    </section>
+
+    <!-- ===== Experience: quiz · brew timer · café music · bean journey ===== -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <div class="center reveal">
+          <p class="kicker">The Mocha &amp; Meadow Experience</p>
+          <h2 class="h2">More Than a Menu</h2>
+          <p class="soft" style="margin-top:16px;max-width:560px;margin-left:auto;margin-right:auto">Find your perfect coffee, brew like our baristas at home, set the café mood, and follow your beans from farm to cup.</p>
+        </div>
+
+        <div class="exp-grid">
+
+          <!-- 1 · Coffee match quiz -->
+          <article class="exp-card exp-wide reveal" aria-labelledby="quiz-title">
+            <div class="exp-head">
+              <span class="exp-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a3 3 0 1 1 0 6h-1"/><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8z"/><path d="M7 2.5c0 1-1 1.4-1 2.5M11 2.5c0 1-1 1.4-1 2.5"/></svg></span>
+              <div>
+                <h3 id="quiz-title">Coffee Match Quiz</h3>
+                <p>Three quick questions — we&rsquo;ll match you with your perfect cup from our menu.</p>
+              </div>
+              <span class="exp-num" aria-hidden="true">No. 1</span>
+            </div>
+            <div id="quiz-body">
+              <div class="quiz-progress">
+                <span id="quiz-progress-label">Question 1 of 3</span>
+                <span class="quiz-bar" aria-hidden="true"><span id="quiz-bar-fill"></span></span>
+              </div>
+              <p class="quiz-q" id="quiz-question"></p>
+              <div class="quiz-opts" id="quiz-options"></div>
+              <button type="button" class="quiz-back" id="quiz-back" hidden>&larr; Back</button>
+            </div>
+            <div class="quiz-result" id="quiz-result" hidden role="status">
+              <p class="match-label">Your coffee match</p>
+              <h4 id="quiz-result-name"></h4>
+              <p class="price" id="quiz-result-price"></p>
+              <p class="desc" id="quiz-result-desc"></p>
+              <div class="ctas">
+                <!-- Order Online: scrolls to the order/message form. To use an external ordering page instead, replace href="#order" with that URL (see assets/README.txt). -->
+                <a href="#order" class="btn btn-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> Order Online</a>
+                <a href="tel:+61412345678" class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Call</a>
+                <a id="quiz-text" href="sms:+61412345678?&body=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg> Text Us (SMS)</a>
+                <a id="quiz-order" href="https://wa.me/61412345678?text=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-wa-small"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.34-.6.34-1.1.24-1.21-.1-.1-.23-.16-.48-.29z"/></svg> WhatsApp</a>
+                <button type="button" class="btn btn-ghost" id="quiz-retake">Retake the quiz</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2 · Brew timer -->
+          <article class="exp-card reveal" aria-labelledby="timer-title">
+            <div class="exp-head">
+              <span class="exp-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/></svg></span>
+              <div>
+                <h3 id="timer-title">Brew Timer</h3>
+                <p>Brew at home like our baristas — step by step, timed for you.</p>
+              </div>
+              <span class="exp-num" aria-hidden="true">No. 2</span>
+            </div>
+            <div class="method-tabs" role="group" aria-label="Brew method">
+              <button type="button" class="tab-btn method-btn" data-method="pourover" aria-pressed="true">Pour-Over · 3:00</button>
+              <button type="button" class="tab-btn method-btn" data-method="frenchpress" aria-pressed="false">French Press · 4:30</button>
+            </div>
+            <div class="timer-main">
+              <div class="timer-ring" aria-hidden="true">
+                <svg width="196" height="196" viewBox="0 0 196 196">
+                  <circle class="track" cx="98" cy="98" r="88" fill="none" stroke-width="8"/>
+                  <circle class="prog" id="timer-prog" cx="98" cy="98" r="88" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="552.9"/>
+                </svg>
+                <div class="timer-face">
+                  <span class="timer-time" id="timer-time">0:00</span>
+                  <span class="timer-total" id="timer-total">of 3:00</span>
+                </div>
+              </div>
+              <p class="timer-step-now" id="timer-step-now" role="status">Ready when you are</p>
+              <p class="timer-step-detail" id="timer-step-detail">Pick a method, get your coffee and water ready, then press start.</p>
+              <div class="timer-controls">
+                <button type="button" class="btn btn-accent" id="timer-toggle">Start brewing</button>
+                <button type="button" class="btn btn-ghost" id="timer-reset">Reset</button>
+              </div>
+            </div>
+            <ol class="brew-steps" id="brew-steps"></ol>
+          </article>
+
+          <!-- 3 · Café music -->
+          <article class="exp-card reveal" aria-labelledby="music-title">
+            <div class="exp-head">
+              <span class="exp-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span>
+              <div>
+                <h3 id="music-title">Café Music</h3>
+                <p>Coffee-shop jazz mixes and a morning-coffee song — the music starts as you explore the page.</p>
+              </div>
+              <span class="exp-num" aria-hidden="true">No. 3</span>
+            </div>
+            <div class="music-now" id="music-now">
+              <span class="vinyl" aria-hidden="true"></span>
+              <div class="meta">
+                <p class="now-label" id="music-now-label">Starts as you explore</p>
+                <p class="now-title" id="music-now-title">Acid Jazz Coffee Bar Mix</p>
+                <p class="now-style" id="music-now-style">Alex Morgan · Coffee-shop jazz mix · 10:55</p>
+              </div>
+              <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="music-controls">
+              <button type="button" class="music-skip" id="music-prev" aria-label="Previous track">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg>
+              </button>
+              <button type="button" class="music-play" id="music-play" aria-label="Play music" aria-pressed="false">
+                <svg id="music-icon-play" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="music-icon-pause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              </button>
+              <button type="button" class="music-skip" id="music-next" aria-label="Next track">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg>
+              </button>
+            </div>
+            <div class="track-list" role="group" aria-label="Choose a track">
+              <button type="button" class="track-btn" data-track="0" aria-current="true">
+                <span class="n">1</span>
+                <span><span class="t">Acid Jazz Coffee Bar Mix</span><span class="d">Alex Morgan · made for coffee shops, bookstores &amp; brunch</span></span>
+                <span class="state">Play</span>
+              </button>
+              <button type="button" class="track-btn" data-track="1" aria-current="false">
+                <span class="n">2</span>
+                <span><span class="t">Blues Jazz Bistro Mix</span><span class="d">Alex Morgan · slow blues-jazz shuffle for café mornings</span></span>
+                <span class="state">Play</span>
+              </button>
+              <button type="button" class="track-btn" data-track="2" aria-current="false">
+                <span class="n">3</span>
+                <span><span class="t">My Watch Stopped at Eight</span><span class="d">Velvet Pulse · vocal jazz about morning coffee</span></span>
+                <span class="state">Play</span>
+              </button>
+            </div>
+            <div class="music-volume">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+              <label for="music-volume">Volume</label>
+              <input type="range" id="music-volume" min="0" max="100" value="70" />
+            </div>
+            <p class="music-note">Music: Alex Morgan (CC BY 4.0), via the <a href="https://freemusicarchive.org/music/alex-morgan/coffee-shop-jazz-mixes-bookstore-brunch-bakery-background/acid-jazz-coffee-bar-mix/" target="_blank" rel="noopener">Free Music Archive</a>; &ldquo;My Watch Stopped at Eight&rdquo; via <a href="https://rftracks.com/tracks/37097" target="_blank" rel="noopener">RFTracks</a> (no copyright). Music fades in with your first tap or scroll — pause or mute it any time.</p>
+            <audio id="music-audio" preload="none"></audio>
+          </article>
+
+          <!-- 4 · Bean journey map -->
+          <article class="exp-card exp-wide reveal" aria-labelledby="journey-title">
+            <div class="exp-head">
+              <span class="exp-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5S9.2 5.1 12 2.5z"/></svg></span>
+              <div>
+                <h3 id="journey-title">Bean Journey Map</h3>
+                <p>From a farm in Colombia to your cup on Swanston Street — tap each stop to follow the journey.</p>
+              </div>
+              <span class="exp-num" aria-hidden="true">No. 4</span>
+            </div>
+            <div class="journey-grid">
+              <div>
+                <div id="journey-map" role="application" aria-label="Map showing the coffee journey from Colombia to Melbourne"></div>
+                <div class="journey-fallback" id="journey-fallback" hidden>
+                  <img src="assets/bean-journey-map.png" width="900" height="520" alt="Map of the Pacific showing coffee travelling from Colombia in South America to Melbourne in Australia" />
+                  <a class="attr" href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a>
+                </div>
+              </div>
+              <div class="journey-steps">
+                <button type="button" class="journey-step map-selected">
+                  <span class="n">1</span>
+                  <span><span class="t">The Farm</span><span class="place">Pitalito, Huila · Colombia</span>
+                  <span class="d">Ripe cherries are hand-picked on small family farms in the hills of Huila, then washed and sun-dried to bring out their natural sweetness.</span></span>
+                </button>
+                <button type="button" class="journey-step">
+                  <span class="n">2</span>
+                  <span><span class="t">Across the Pacific</span><span class="place">Buenaventura Port · Colombia</span>
+                  <span class="d">The green beans are bagged and shipped from Colombia&rsquo;s Pacific port — a voyage of several weeks across the ocean to Australia.</span></span>
+                </button>
+                <button type="button" class="journey-step">
+                  <span class="n">3</span>
+                  <span><span class="t">Roasted in Melbourne</span><span class="place">Fitzroy · Melbourne</span>
+                  <span class="d">Our local roaster roasts in small batches every week, so the beans that reach us are always fresh — never sitting in a warehouse.</span></span>
+                </button>
+                <button type="button" class="journey-step">
+                  <span class="n">4</span>
+                  <span><span class="t">Your Cup</span><span class="place">Mocha &amp; Meadow · Swanston Street</span>
+                  <span class="d">Ground to order and brewed by our baristas — the final stop on a journey of more than 15,000 kilometres.</span></span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Gallery ===== -->
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <div class="center reveal">
+          <p class="kicker">Life at the Café</p>
+          <h2 class="h2">From Our Counter</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure class="g-item reveal">
+            <img src="assets/gallery-interior.jpg" alt="Sunlight across the wooden tables inside the café" loading="lazy" />
+            <figcaption>Morning light, corner tables</figcaption>
+          </figure>
+          <figure class="g-item reveal">
+            <img src="assets/gallery-coffee.jpg" alt="A flat white with latte art on a marble table" loading="lazy" />
+            <figcaption>The signature flat white</figcaption>
+          </figure>
+          <figure class="g-item reveal">
+            <img src="assets/gallery-breakfast.jpg" alt="Smashed avocado toast with a poached egg" loading="lazy" />
+            <figcaption>Smashed avo, done properly</figcaption>
+          </figure>
+          <figure class="g-item reveal">
+            <img src="assets/gallery-pastry.jpg" alt="Freshly baked croissants in the display case" loading="lazy" />
+            <figcaption>Croissants, out of the oven</figcaption>
+          </figure>
+          <figure class="g-item reveal">
+            <img src="assets/gallery-cake.jpg" alt="A slice of flourless chocolate cake with cream and coffee" loading="lazy" />
+            <figcaption>Flourless chocolate cake</figcaption>
+          </figure>
+          <figure class="g-item reveal">
+            <img src="assets/gallery-friends.jpg" alt="Friends laughing over coffee at a café table" loading="lazy" />
+            <figcaption>Good coffee, better company</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Visit ===== -->
+    <section id="visit" class="section band">
+      <div class="wrap">
+        <div class="center reveal">
+          <p class="kicker">Find Us</p>
+          <h2 class="h2">Visit Us</h2>
+        </div>
+
+        <div class="visit-grid">
+          <div class="col-stack">
+            <div class="card reveal">
+              <h3>Opening Hours</h3>
+              <div style="margin-top:8px">
+                <div class="hours-row"><span>Monday – Friday</span><span class="v">7:00 am – 6:00 pm</span></div>
+                <div class="hours-row"><span>Saturday</span><span class="v">8:00 am – 5:00 pm</span></div>
+                <div class="hours-row"><span>Sunday</span><span class="v">8:00 am – 4:00 pm</span></div>
+              </div>
+              <p class="soft" style="margin-top:16px;font-size:14px">Kitchen closes 30 minutes before we do. Closed on public holidays.</p>
+            </div>
+            <div class="card reveal">
+              <h3>Get in Touch</h3>
+              <ul class="contact-list">
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>128 Swanston Street,<br />Melbourne VIC 3000, Australia</span></li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg><a href="tel:+61412345678">+61 412 345 678</a></li>
+                <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello@mochaandmeadow.com.au" target="_blank" rel="noopener">hello@mochaandmeadow.com.au</a></li>
+              </ul>
+              <div class="order-actions" style="margin-top:20px">
+                <!-- Order Online: scrolls to the order/message form. To use an external ordering page instead, replace href="#order" with that URL (see assets/README.txt). -->
+                <a href="#order" class="btn btn-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> Order Online</a>
+                <a href="tel:+61412345678" class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Call</a>
+                <a href="sms:+61412345678?&body=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg> Text Us (SMS)</a>
+                <a href="https://wa.me/61412345678?text=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-wa-small"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.34-.6.34-1.1.24-1.21-.1-.1-.23-.16-.48-.29z"/></svg> WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="map-frame reveal">
+              <div id="visit-map" role="application" aria-label="Map — Mocha &amp; Meadow Café, 128 Swanston Street, Melbourne"></div>
+              <div class="visit-fallback" id="visit-fallback" hidden>
+                <img src="assets/cafe-map.png" width="900" height="520" alt="Map of Melbourne CBD with a pin at Mocha &amp; Meadow Café, 128 Swanston Street" />
+                <a class="attr" href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a>
+              </div>
+            </div>
+            <div class="card reveal" id="order">
+              <h3>Send Us a Message</h3>
+              <p class="soft" style="margin-top:4px;font-size:15px">Bookings for groups of six or more, catering, or just to say hello.</p>
+              <!-- No action/method: the script below handles submit in-page and
+                   offers WhatsApp / Gmail / text / copy links. Pointing the form
+                   (or the page) at a mailto: URL navigates away to an error page
+                   in embedded browsers. -->
+              <form id="contact-form" class="msg" novalidate>
+                <div>
+                  <label for="cf-name">Your name</label>
+                  <input id="cf-name" name="name" type="text" required placeholder="Your name" />
+                </div>
+                <div>
+                  <label for="cf-email">Email</label>
+                  <input id="cf-email" name="email" type="email" required placeholder="you@example.com" />
+                </div>
+                <div class="full">
+                  <label for="cf-message">Message</label>
+                  <textarea id="cf-message" name="message" rows="4" required placeholder="Hi! I'd like to place an order / book a table for…"></textarea>
+                </div>
+                <div class="full">
+                  <button type="submit" class="btn btn-accent">Send Message</button>
+                  <div id="form-note" hidden role="status"></div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+      <div class="wrap footer-grid">
+        <div>
+          <p class="footer-brand">Mocha <em>&amp;</em> Meadow Café</p>
+          <p class="soft" style="margin-top:12px;font-size:15px">Warm mochas, meadow-fresh mornings.<br />128 Swanston Street, Melbourne VIC 3000</p>
+          <p class="footer-hand">thanks for stopping by — see you at the counter!</p>
+        </div>
+        <div>
+          <p class="f-head">Explore</p>
+          <ul class="f-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#visit">Visit</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="f-head">Opening Hours</p>
+          <ul class="f-hours">
+            <li><span>Mon – Fri</span><span>7:00 am – 6:00 pm</span></li>
+            <li><span>Saturday</span><span>8:00 am – 5:00 pm</span></li>
+            <li><span>Sunday</span><span>8:00 am – 4:00 pm</span></li>
+          </ul>
+          <div class="order-actions" style="margin-top:24px">
+            <!-- Order Online: scrolls to the order/message form. To use an external ordering page instead, replace href="#order" with that URL (see assets/README.txt). -->
+            <a href="#order" class="btn btn-accent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg> Order Online</a>
+            <a href="tel:+61412345678" class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg> Call</a>
+            <a href="sms:+61412345678?&body=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." class="btn btn-outline"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.2-5.1A8.3 8.3 0 0 1 3 11.5 8.4 8.4 0 0 1 11.5 3h1A8.4 8.4 0 0 1 21 11.5z"/></svg> Text Us (SMS)</a>
+            <a href="https://wa.me/61412345678?text=Hi%20Mocha%20%26%20Meadow!%20I%27d%20like%20to%20place%20an%20order." target="_blank" rel="noopener" class="btn btn-wa-small"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.81-1.96-.21-.51-.43-.44-.59-.45h-.5c-.17 0-.45.06-.68.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.81-1.19.34-.6.34-1.1.24-1.21-.1-.1-.23-.16-.48-.29z"/></svg> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p class="wrap" style="padding-top:20px;padding-bottom:20px">© 2026 Mocha &amp; Meadow Café. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Floating now-playing indicator (appears once the music starts) -->
+    <div class="music-pill" id="music-pill" role="region" aria-label="Café music">
+      <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="pill-title" id="music-pill-title">Acid Jazz Coffee Bar Mix</span>
+      <button type="button" class="music-mute" id="music-mute" aria-label="Mute music" aria-pressed="false">
+        <svg id="music-icon-sound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>
+        <svg id="music-icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg>
+      </button>
+    </div>
+
+    <script src="assets/hatch-maps.js"></script>
+    <script src="assets/map_helpers.js"></script>
+    <script>
+      // Header background once scrolled
+      var header = document.getElementById('site-header');
+      function onScroll() {
+        if (window.scrollY > 40) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      // Mobile menu
+      var toggle = document.getElementById('menu-toggle');
+      var mobileMenu = document.getElementById('mobile-menu');
+      var iconOpen = document.getElementById('icon-open');
+      var iconClose = document.getElementById('icon-close');
+      function setMenu(open) {
+        mobileMenu.classList.toggle('open', open);
+        iconOpen.style.display = open ? 'none' : '';
+        iconClose.style.display = open ? '' : 'none';
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        if (open) header.classList.add('scrolled'); else onScroll();
+      }
+      toggle.addEventListener('click', function () {
+        setMenu(!mobileMenu.classList.contains('open'));
+      });
+      mobileMenu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+      // Rotating or resizing up to tablet/laptop width swaps the hamburger
+      // for the full nav — never leave the mobile menu hanging open.
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 860 && mobileMenu.classList.contains('open')) setMenu(false);
+      });
+
+      // Menu tabs
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabBtns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+          btn.setAttribute('aria-selected', 'true');
+          document.querySelectorAll('.menu-panel').forEach(function (p) { p.classList.remove('active'); });
+          document.getElementById('panel-' + btn.getAttribute('data-tab')).classList.add('active');
+        });
+      });
+
+      // Reveal on scroll
+      var revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(function (el) { io.observe(el); });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('in'); });
+      }
+
+      /* ===== 1 · Coffee match quiz ===== */
+      var quizDrinks = {
+        flatwhite: { name: 'Flat White', price: '$5.00', desc: 'Double shot with velvety steamed milk — balanced, smooth and unmistakably Melbourne. This is your coffee.' },
+        cappuccino: { name: 'Cappuccino', price: '$5.00', desc: 'Equal parts espresso, steamed milk and airy foam, dusted with cocoa. A classic with a little theatre on top.' },
+        latte: { name: 'Caffè Latte', price: '$5.50', desc: 'Smooth and milky with a gentle espresso finish — easy-drinking and made to linger over. Oat or soy if you like.' },
+        longblack: { name: 'Long Black', price: '$4.50', desc: 'Double espresso over hot water — bold, clean and full-flavoured, with nothing between you and the bean.' },
+        espresso: { name: 'Espresso', price: '$4.00', desc: 'A short, intense double shot of our signature house blend. Small cup, big character.' },
+        icedlatte: { name: 'Iced Latte', price: '$6.50', desc: 'Double shot over cold milk and ice — made strong, never watery. Your refreshment, sorted.' }
+      };
+      var quizQuestions = [
+        { q: 'How strong do you like your coffee?', options: [
+          { t: 'Gentle & smooth', d: 'Easy on the palate', scores: { latte: 3, cappuccino: 2, icedlatte: 1 } },
+          { t: 'Balanced', d: 'Not too much, not too little', scores: { flatwhite: 3, cappuccino: 2, latte: 1 } },
+          { t: 'Strong & bold', d: 'I want to taste the coffee', scores: { espresso: 3, longblack: 2, flatwhite: 1 } }
+        ]},
+        { q: 'And the milk?', options: [
+          { t: 'Lots, please — creamy', d: 'Silky and comforting', scores: { latte: 3, flatwhite: 2, icedlatte: 1 } },
+          { t: 'Just a little foam', d: 'Light and airy on top', scores: { cappuccino: 3, flatwhite: 2 } },
+          { t: 'No milk — black', d: 'Pure coffee, nothing added', scores: { longblack: 3, espresso: 2 } },
+          { t: 'Cold, over ice', d: 'Chilled and refreshing', scores: { icedlatte: 4 } }
+        ]},
+        { q: 'What moment is this coffee for?', options: [
+          { t: 'A slow morning', d: 'Sitting in, taking my time', scores: { flatwhite: 2, latte: 1, cappuccino: 1 } },
+          { t: 'A quick pick-me-up', d: 'In, out, back to it', scores: { espresso: 3, longblack: 2 } },
+          { t: 'A sweet treat', d: 'Something a little indulgent', scores: { cappuccino: 2, latte: 2 } },
+          { t: 'Cooling down', d: 'It is warm out there', scores: { icedlatte: 4, longblack: 1 } }
+        ]}
+      ];
+      var quizStep = 0, quizPicks = [];
+      var quizQ = document.getElementById('quiz-question');
+      var quizOpts = document.getElementById('quiz-options');
+      var quizLabel = document.getElementById('quiz-progress-label');
+      var quizFill = document.getElementById('quiz-bar-fill');
+      var quizBack = document.getElementById('quiz-back');
+      var quizBody = document.getElementById('quiz-body');
+      var quizResult = document.getElementById('quiz-result');
+      function renderQuiz() {
+        var item = quizQuestions[quizStep];
+        quizLabel.textContent = 'Question ' + (quizStep + 1) + ' of ' + quizQuestions.length;
+        quizFill.style.width = ((quizStep) / quizQuestions.length * 100) + '%';
+        quizQ.textContent = item.q;
+        quizBack.hidden = quizStep === 0;
+        quizOpts.innerHTML = '';
+        item.options.forEach(function (opt, i) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'quiz-opt';
+          var t = document.createElement('span'); t.className = 't'; t.textContent = opt.t;
+          var d = document.createElement('span'); d.className = 'd'; d.textContent = opt.d;
+          b.appendChild(t); b.appendChild(d);
+          b.addEventListener('click', function () {
+            quizPicks[quizStep] = i;
+            if (quizStep < quizQuestions.length - 1) { quizStep++; renderQuiz(); }
+            else showQuizResult();
+          });
+          quizOpts.appendChild(b);
+        });
+      }
+      function showQuizResult() {
+        var totals = {};
+        quizPicks.forEach(function (pick, qi) {
+          var scores = quizQuestions[qi].options[pick].scores;
+          Object.keys(scores).forEach(function (k) { totals[k] = (totals[k] || 0) + scores[k]; });
+        });
+        var best = null, bestScore = -1;
+        Object.keys(quizDrinks).forEach(function (k) {
+          if ((totals[k] || 0) > bestScore) { bestScore = totals[k] || 0; best = k; }
+        });
+        var drink = quizDrinks[best];
+        document.getElementById('quiz-result-name').textContent = drink.name;
+        document.getElementById('quiz-result-price').textContent = drink.price + ' · from our coffee menu';
+        document.getElementById('quiz-result-desc').textContent = drink.desc;
+        var quizMsg = 'Hi Mocha & Meadow! I took the coffee match quiz — I\u2019d like a ' + drink.name + ', please.';
+        document.getElementById('quiz-text').href =
+          'sms:+61412345678?&body=' + encodeURIComponent(quizMsg);
+        document.getElementById('quiz-order').href =
+          'https://wa.me/61412345678?text=' + encodeURIComponent(quizMsg);
+        quizBody.hidden = true;
+        quizResult.hidden = false;
+      }
+      quizBack.addEventListener('click', function () { if (quizStep > 0) { quizStep--; renderQuiz(); } });
+      document.getElementById('quiz-retake').addEventListener('click', function () {
+        quizStep = 0; quizPicks = [];
+        quizResult.hidden = true; quizBody.hidden = false;
+        renderQuiz();
+      });
+      renderQuiz();
+
+      /* ===== 2 · Brew timer ===== */
+      var brewMethods = {
+        pourover: { total: 180, ready: '15g medium-ground coffee · 250g water just off the boil', steps: [
+          { at: 0, t: 'Set up', d: 'Rinse the paper filter with hot water, add 15g of medium-ground coffee and level the bed.' },
+          { at: 10, t: 'Bloom', d: 'Pour 45g of water in slow circles and give the dripper a gentle swirl. Watch it bubble.' },
+          { at: 45, t: 'First pour', d: 'Pour slowly in spirals, from the centre out, until the scale reads 150g.' },
+          { at: 90, t: 'Second pour', d: 'Top up to 250g with the same slow spiral. Keep the water level steady.' },
+          { at: 135, t: 'Draw down', d: 'One gentle swirl, then hands off — let gravity finish the job.' },
+          { at: 180, t: 'Enjoy', d: 'Remove the dripper, swirl the cup and taste. Sweet, clear and balanced.' }
+        ]},
+        frenchpress: { total: 270, ready: '30g coarse-ground coffee · 500g water just off the boil', steps: [
+          { at: 0, t: 'Coffee + water in', d: 'Add 30g of coarse-ground coffee and pour over 500g of water, wetting all the grounds.' },
+          { at: 30, t: 'Stir & lid on', d: 'Stir gently for a few seconds, then rest the lid on top — do not press yet.' },
+          { at: 60, t: 'Steep', d: 'Leave it completely undisturbed. Warm your cup with hot water while you wait.' },
+          { at: 210, t: 'Break the crust', d: 'Stir the crust on top so it sinks, then skim off any foam with a spoon.' },
+          { at: 240, t: 'Press slowly', d: 'Press the plunger down slowly and steadily — let the weight of your hand do it.' },
+          { at: 270, t: 'Pour & enjoy', d: 'Pour it all out straight away so it does not over-extract. Rich and full-bodied.' }
+        ]}
+      };
+      var brew = { method: 'pourover', running: false, finished: false, base: 0, startedAt: 0, tick: null, lastStep: -1 };
+      var timerTime = document.getElementById('timer-time');
+      var timerTotal = document.getElementById('timer-total');
+      var timerProg = document.getElementById('timer-prog');
+      var timerNow = document.getElementById('timer-step-now');
+      var timerDetail = document.getElementById('timer-step-detail');
+      var timerToggle = document.getElementById('timer-toggle');
+      var brewStepsEl = document.getElementById('brew-steps');
+      var RING = 552.9;
+      function fmt(sec) { sec = Math.max(0, Math.floor(sec)); return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2); }
+      var beepCtx = null;
+      function beep(freq, delay) {
+        try {
+          if (!beepCtx) beepCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (beepCtx.state === 'suspended') beepCtx.resume();
+          var o = beepCtx.createOscillator(), g = beepCtx.createGain();
+          var t = beepCtx.currentTime + (delay || 0);
+          o.frequency.value = freq || 880; o.type = 'sine';
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+          o.connect(g); g.connect(beepCtx.destination);
+          o.start(t); o.stop(t + 0.4);
+        } catch (e) { /* sound is a bonus, never a blocker */ }
+      }
+      function renderBrewSteps() {
+        brewStepsEl.innerHTML = '';
+        brewMethods[brew.method].steps.forEach(function (s) {
+          var li = document.createElement('li');
+          var at = document.createElement('span'); at.className = 'at'; at.textContent = fmt(s.at);
+          var tx = document.createElement('span'); tx.textContent = s.t + ' — ' + s.d;
+          li.appendChild(at); li.appendChild(tx);
+          brewStepsEl.appendChild(li);
+        });
+      }
+      function brewElapsed() { return brew.base + (brew.running ? (Date.now() - brew.startedAt) / 1000 : 0); }
+      function renderTimer() {
+        var m = brewMethods[brew.method];
+        var el = Math.min(brewElapsed(), m.total);
+        timerTime.textContent = fmt(el);
+        timerTotal.textContent = 'of ' + fmt(m.total);
+        timerProg.style.strokeDashoffset = String(RING * (1 - el / m.total));
+        var idx = -1;
+        m.steps.forEach(function (s, i) { if (el >= s.at) idx = i; });
+        var rows = brewStepsEl.children;
+        for (var i = 0; i < rows.length; i++) {
+          rows[i].classList.toggle('active', i === idx && !brew.finished);
+          rows[i].classList.toggle('done', i < idx || brew.finished);
+        }
+        if (brew.finished) {
+          timerNow.textContent = 'Your coffee is ready';
+          timerDetail.textContent = m.steps[m.steps.length - 1].d;
+        } else if (idx >= 0 && (brew.running || brew.base > 0)) {
+          timerNow.textContent = m.steps[idx].t;
+          timerDetail.textContent = m.steps[idx].d;
+          if (brew.running && idx > brew.lastStep && brew.lastStep >= 0) beep(880, 0);
+          brew.lastStep = idx;
+        }
+      }
+      function stopTick() { if (brew.tick) { clearInterval(brew.tick); brew.tick = null; } }
+      function resetTimer() {
+        stopTick();
+        brew.running = false; brew.finished = false; brew.base = 0; brew.lastStep = -1;
+        timerToggle.textContent = 'Start brewing';
+        timerNow.textContent = 'Ready when you are';
+        timerDetail.textContent = brewMethods[brew.method].ready + '. Press start when the kettle is ready.';
+        renderBrewSteps(); renderTimer();
+        timerNow.textContent = 'Ready when you are';
+        timerDetail.textContent = brewMethods[brew.method].ready + '. Press start when the kettle is ready.';
+      }
+      timerToggle.addEventListener('click', function () {
+        if (brew.finished) { resetTimer(); }
+        if (brew.running) {
+          brew.base = brewElapsed(); brew.running = false; stopTick();
+          timerToggle.textContent = 'Resume';
+          renderTimer();
+          return;
+        }
+        beep(660, 0);
+        brew.running = true; brew.startedAt = Date.now();
+        timerToggle.textContent = 'Pause';
+        stopTick();
+        brew.tick = setInterval(function () {
+          if (brewElapsed() >= brewMethods[brew.method].total) {
+            brew.base = brewMethods[brew.method].total;
+            brew.running = false; brew.finished = true; stopTick();
+            timerToggle.textContent = 'Brew again';
+            beep(880, 0); beep(880, 0.25); beep(1174, 0.5);
+          }
+          renderTimer();
+        }, 200);
+        renderTimer();
+      });
+      document.getElementById('timer-reset').addEventListener('click', resetTimer);
+      document.querySelectorAll('.method-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.method-btn').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+          brew.method = btn.getAttribute('data-method');
+          resetTimer();
+        });
+      });
+      resetTimer();
+
+      /* ===== 3 · Café music (coffee-matching jazz) =====
+         Two coffee-shop jazz mixes by Alex Morgan (CC BY 4.0, via the Free
+         Music Archive) plus a vocal jazz song about morning coffee from
+         RFTracks (no copyright), stored with the site as MP3s.
+         Browsers block sound before any interaction, so the music starts by
+         itself on the visitor's first tap, click, key press or scroll —
+         no need to find the play button. Scroll, wheel, pointerdown and
+         touchstart do not count as the gesture that unlocks audio in every
+         browser (Safari and in-app webviews want a real tap: touchend or
+         click), so we listen for all of them and keep retrying on each
+         until playback actually starts. */
+      var musicTracks = [
+        { title: 'Acid Jazz Coffee Bar Mix', artist: 'Alex Morgan', style: 'Alex Morgan · Coffee-shop jazz mix · 10:55', src: 'assets/acid-jazz-coffee-bar-mix.mp3' },
+        { title: 'Blues Jazz Bistro Mix', artist: 'Alex Morgan', style: 'Alex Morgan · Blues-jazz bistro mix · 11:44', src: 'assets/blues-jazz-bistro-mix.mp3' },
+        { title: 'My Watch Stopped at Eight', artist: 'Velvet Pulse', style: 'Velvet Pulse · Vocal jazz · coffee on the windowsill', src: 'assets/my-watch-stopped-at-eight.mp3' }
+      ];
+      var music = { track: 0, started: false, wantPlay: false, muted: false, blocked: false, error: false, failures: 0, attempting: false };
+      var playAttempt = 0; // token so a stale play() promise can't undo a newer one
+      var audio = document.getElementById('music-audio');
+      var musicNow = document.getElementById('music-now');
+      var musicPlayBtn = document.getElementById('music-play');
+      var trackBtns = Array.prototype.slice.call(document.querySelectorAll('.track-btn'));
+      var fadeTimer = null;
+
+      function targetVolume() {
+        var v = document.getElementById('music-volume').value / 100;
+        return Math.pow(v, 1.5) * 0.9;
+      }
+      function rampVolume(to, ms) {
+        clearInterval(fadeTimer);
+        var from = audio.volume, t0 = Date.now();
+        fadeTimer = setInterval(function () {
+          var p = Math.min(1, (Date.now() - t0) / ms);
+          audio.volume = from + (to - from) * p;
+          if (p >= 1) { clearInterval(fadeTimer); fadeTimer = null; }
+        }, 40);
+      }
+      function setMediaSession() {
+        try {
+          if ('mediaSession' in navigator && window.MediaMetadata) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: musicTracks[music.track].title,
+              artist: musicTracks[music.track].artist,
+              album: 'Mocha & Meadow Café'
+            });
+          }
+        } catch (e) { /* lock-screen info is a bonus */ }
+      }
+      function updateMusicUI() {
+        var tr = musicTracks[music.track];
+        var sounding = !audio.paused && !audio.ended;
+        document.getElementById('music-now-title').textContent = tr.title;
+        document.getElementById('music-now-style').textContent = tr.style;
+        document.getElementById('music-now-label').textContent =
+          music.error ? 'Track unavailable — try the next one'
+            : music.blocked ? 'Tap anywhere to hear it'
+            : sounding ? (music.muted ? 'Muted' : 'Now playing')
+            : music.wantPlay && music.started ? 'Loading…'
+            : music.started ? 'Paused'
+            : 'Starts as you explore';
+        var pill = document.getElementById('music-pill');
+        pill.classList.toggle('show', music.started);
+        pill.classList.toggle('playing', sounding && !music.muted);
+        document.getElementById('music-pill-title').textContent =
+          music.error ? 'Music unavailable'
+            : music.blocked ? 'Tap anywhere for music'
+            : music.muted && sounding ? 'Muted · ' + tr.title
+            : music.started && !sounding && !music.wantPlay ? 'Paused · ' + tr.title
+            : tr.title;
+        var muteBtn = document.getElementById('music-mute');
+        muteBtn.setAttribute('aria-pressed', music.muted ? 'true' : 'false');
+        muteBtn.setAttribute('aria-label', music.muted ? 'Unmute music' : 'Mute music');
+        document.getElementById('music-icon-sound').style.display = music.muted ? 'none' : '';
+        document.getElementById('music-icon-muted').style.display = music.muted ? '' : 'none';
+        musicNow.classList.toggle('playing', sounding);
+        var showPause = music.wantPlay && music.started && !music.error;
+        musicPlayBtn.setAttribute('aria-pressed', showPause ? 'true' : 'false');
+        musicPlayBtn.setAttribute('aria-label', showPause ? 'Pause music' : 'Play music');
+        document.getElementById('music-icon-play').style.display = showPause ? 'none' : '';
+        document.getElementById('music-icon-pause').style.display = showPause ? '' : 'none';
+        trackBtns.forEach(function (btn, i) {
+          var current = i === music.track;
+          btn.setAttribute('aria-current', current ? 'true' : 'false');
+          btn.querySelector('.state').textContent =
+            current
+              ? (sounding ? 'Playing'
+                : music.blocked ? 'Tap to play'
+                : music.started ? 'Paused' : 'Play')
+              : 'Play';
+        });
+      }
+      function handleSourceError() {
+        // The file itself would not load/play: skip to the next track
+        // instead of leaving the visitor tapping at a dead player.
+        music.failures += 1;
+        if (music.failures < musicTracks.length) {
+          selectTrack(music.track + 1, true);
+        } else {
+          music.error = true;
+          music.wantPlay = false;
+          updateMusicUI();
+        }
+      }
+      function playMusic(fadeIn) {
+        music.started = true;
+        music.wantPlay = true;
+        music.error = false;
+        if (!audio.getAttribute('src')) audio.src = musicTracks[music.track].src;
+        setMediaSession();
+        if (fadeIn) audio.volume = 0;
+        var myAttempt = ++playAttempt;
+        music.attempting = true;
+        var attempt;
+        try { attempt = audio.play(); } catch (e) { attempt = null; }
+        // Start the fade now, not when play() resolves: on a slow
+        // connection the promise can take a while, and the volume must
+        // already be up when the first sound arrives.
+        rampVolume(targetVolume(), fadeIn ? 1600 : 300);
+        if (attempt && attempt.then) {
+          attempt.then(function () {
+            if (myAttempt !== playAttempt) return;
+            music.attempting = false;
+            music.blocked = false;
+            music.failures = 0;
+            disarmAutoStart();
+            updateMusicUI();
+          }).catch(function (err) {
+            if (myAttempt !== playAttempt) return;
+            music.attempting = false;
+            if (err && err.name === 'AbortError') return; // superseded by pause/load
+            if (err && err.name === 'NotSupportedError') { handleSourceError(); return; }
+            // Autoplay policy (scroll alone, or a tap this browser does
+            // not count): stay armed so the next real tap starts it.
+            // Ignore if the visitor has since pressed pause.
+            if (music.wantPlay) music.blocked = true;
+            updateMusicUI();
+          });
+        } else {
+          music.attempting = false;
+        }
+        updateMusicUI();
+      }
+      function pauseMusic() {
+        music.wantPlay = false;
+        music.blocked = false;
+        music.attempting = false;
+        playAttempt += 1; // invalidate any pending play() promise
+        clearInterval(fadeTimer); fadeTimer = null;
+        audio.pause();
+        updateMusicUI();
+      }
+      function selectTrack(i, autoplay) {
+        music.track = (i + musicTracks.length) % musicTracks.length;
+        music.error = false;
+        audio.src = musicTracks[music.track].src;
+        audio.load();
+        if (autoplay || (music.started && music.wantPlay)) playMusic(true);
+        else updateMusicUI();
+      }
+      musicPlayBtn.addEventListener('click', function () {
+        if (music.wantPlay && music.started && !music.blocked) pauseMusic();
+        else playMusic(true);
+      });
+      audio.addEventListener('playing', function () {
+        music.blocked = false;
+        music.failures = 0;
+        disarmAutoStart();
+        if (music.wantPlay && audio.volume < targetVolume()) rampVolume(targetVolume(), 800);
+        updateMusicUI();
+      });
+      audio.addEventListener('pause', updateMusicUI);
+      audio.addEventListener('waiting', updateMusicUI);
+      audio.addEventListener('ended', function () { selectTrack(music.track + 1, true); });
+      audio.addEventListener('error', function () {
+        if (music.started && music.wantPlay && audio.getAttribute('src')) handleSourceError();
+      }, true);
+
+      var musicAutoArmed = true;
+      function disarmAutoStart() {
+        if (!musicAutoArmed) return;
+        musicAutoArmed = false;
+        window.removeEventListener('pointerdown', autoStartMusic, true);
+        window.removeEventListener('touchstart', autoStartMusic, true);
+        window.removeEventListener('touchend', autoStartMusic, true);
+        window.removeEventListener('click', autoStartMusic, true);
+        window.removeEventListener('keydown', autoStartMusic, true);
+        window.removeEventListener('wheel', autoStartMusic, true);
+        window.removeEventListener('scroll', autoStartMusic, true);
+      }
+      function autoStartMusic(e) {
+        if (!audio.paused) { disarmAutoStart(); return; }
+        if (music.attempting) return; // a play() is already in flight (e.g. touchend, then click)
+        if (e && e.target && e.target.closest && e.target.closest('#music-play, #music-mute')) return; // those buttons handle themselves
+        if (!music.started) playMusic(true);
+        else if (music.wantPlay) {
+          // A scroll cannot unlock audio once the browser has refused;
+          // wait for a real tap or key press instead of retrying.
+          if (music.blocked && e && (e.type === 'scroll' || e.type === 'wheel')) return;
+          playMusic(true);
+        } else disarmAutoStart(); // visitor paused it — never restart on our own
+      }
+      window.addEventListener('pointerdown', autoStartMusic, true);
+      window.addEventListener('touchstart', autoStartMusic, { capture: true, passive: true });
+      // touchend and click are the tap events Safari/webviews count as
+      // the gesture that unlocks audio — without these, a tap on the
+      // page could be refused at pointerdown/touchstart and never retried.
+      window.addEventListener('touchend', autoStartMusic, { capture: true, passive: true });
+      window.addEventListener('click', autoStartMusic, true);
+      window.addEventListener('keydown', autoStartMusic, true);
+      window.addEventListener('wheel', autoStartMusic, { capture: true, passive: true });
+      window.addEventListener('scroll', autoStartMusic, { capture: true, passive: true });
+
+      document.getElementById('music-mute').addEventListener('click', function () {
+        music.muted = !music.muted;
+        audio.muted = music.muted;
+        updateMusicUI();
+      });
+      trackBtns.forEach(function (btn, i) {
+        btn.addEventListener('click', function () { if (i !== music.track) selectTrack(i); });
+      });
+      document.getElementById('music-prev').addEventListener('click', function () { selectTrack(music.track - 1); });
+      document.getElementById('music-next').addEventListener('click', function () { selectTrack(music.track + 1); });
+      document.getElementById('music-volume').addEventListener('input', function () {
+        music.muted = false;
+        audio.muted = false;
+        clearInterval(fadeTimer); fadeTimer = null;
+        audio.volume = targetVolume();
+        updateMusicUI();
+      });
+      try {
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.setActionHandler('play', function () { playMusic(false); });
+          navigator.mediaSession.setActionHandler('pause', pauseMusic);
+          navigator.mediaSession.setActionHandler('previoustrack', function () { selectTrack(music.track - 1, true); });
+          navigator.mediaSession.setActionHandler('nexttrack', function () { selectTrack(music.track + 1, true); });
+        }
+      } catch (e) { /* optional */ }
+      audio.volume = targetVolume();
+      updateMusicUI();
+
+      /* ===== 4 · Bean journey map ===== */
+      (function () {
+        var places = [
+          { label: 'The Farm — Pitalito, Huila, Colombia', locality: 'Pitalito', region: 'Huila', country: 'Colombia', lat: 1.85085, lng: -76.04591 },
+          { label: 'Buenaventura Port, Colombia', locality: 'Buenaventura', country: 'Colombia', lat: 3.88301, lng: -77.04739 },
+          { label: 'Roasted in Fitzroy, Melbourne', locality: 'Melbourne', region: 'Victoria', country: 'Australia', lat: -37.79833, lng: 144.9786 },
+          { label: 'Mocha & Meadow Café, Swanston Street', locality: 'Melbourne', region: 'Victoria', country: 'Australia', lat: -37.81462, lng: 144.96649 }
+        ];
+        var rows = Array.prototype.slice.call(document.querySelectorAll('.journey-step'));
+        rows.forEach(function (row, i) {
+          row.addEventListener('click', function () {
+            rows.forEach(function (r, j) { r.classList.toggle('map-selected', j === i); });
+          });
+        });
+        function showFallback() {
+          document.getElementById('journey-map').hidden = true;
+          document.getElementById('journey-fallback').hidden = false;
+        }
+        if (typeof MapHelpers === 'undefined') { showFallback(); return; }
+        var route = {
+          type: 'Feature',
+          geometry: { type: 'MultiLineString', coordinates: [
+            [[-76.04591, 1.85085], [-77.04739, 3.88301], [-105, -2], [-135, -14], [-162, -24], [-180, -30]],
+            [[180, -30], [165, -34], [152, -37], [144.9786, -37.79833]]
+          ]},
+          properties: {}
+        };
+        try {
+          MapHelpers.mountPlaceListMap(document.getElementById('journey-map'), {
+            places: places,
+            rows: rows,
+            baseStyle: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',
+            overlays: [{
+              id: 'bean-route',
+              data: route,
+              layers: [{
+                id: 'bean-route-line', type: 'line', source: 'bean-route',
+                layout: { 'line-cap': 'round' },
+                paint: { 'line-color': '#6F4E37', 'line-width': 2.5, 'line-dasharray': [1.6, 1.6], 'line-opacity': 0.85 }
+              }]
+            }]
+          }, showFallback);
+        } catch (e) { showFallback(); }
+      })();
+
+      /* ===== Visit map (Get in Touch) ===== */
+      (function () {
+        function showVisitFallback() {
+          document.getElementById('visit-map').hidden = true;
+          document.getElementById('visit-fallback').hidden = false;
+        }
+        if (typeof MapHelpers === 'undefined') { showVisitFallback(); return; }
+        try {
+          MapHelpers.mountMap(document.getElementById('visit-map'), {
+            places: [
+              { label: 'Mocha & Meadow Café, 128 Swanston Street', address: '128 Swanston Street', locality: 'Melbourne', region: 'Victoria', country: 'Australia', lat: -37.81462, lng: 144.96649 }
+            ],
+            baseStyle: window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }, showVisitFallback);
+        } catch (e) { showVisitFallback(); }
+      })();
+
+      /* ===== Hero background video (latte-art pour) =====
+         Starts by itself on page load and keeps looping — muted
+         autoplay, no click or tap needed. Only the corner button
+         pauses/resumes it. If the video cannot load, it is hidden
+         and the hero photo underneath shows instead. */
+      (function () {
+        var video = document.getElementById('hero-video');
+        var ui = document.getElementById('hero-video-ui');
+        var btn = document.getElementById('hero-video-toggle');
+        var iconPause = document.getElementById('hero-icon-pause');
+        var iconPlay = document.getElementById('hero-icon-play');
+        if (!video || !btn) return;
+        var userPaused = video.dataset.userPaused === '1';
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+        video.autoplay = true;
+        video.loop = true;
+        function sync() {
+          var paused = video.paused;
+          iconPause.style.display = paused ? 'none' : '';
+          iconPlay.style.display = paused ? '' : 'none';
+          btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+          btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        }
+        function play() {
+          if (userPaused) return;
+          video.muted = true;
+          var p = video.play();
+          if (p && p.catch) p.catch(function () { sync(); });
+        }
+        function toggle() {
+          if (video.paused) {
+            userPaused = false;
+            video.dataset.userPaused = '0';
+            play();
+          } else {
+            userPaused = true;
+            video.dataset.userPaused = '1';
+            video.pause();
+          }
+          sync();
+        }
+        btn.addEventListener('click', function (ev) { ev.stopPropagation(); toggle(); });
+        video.addEventListener('play', sync);
+        video.addEventListener('pause', sync);
+        /* Keep it playing continuously: restart if it ever ends, and
+           retry on load/return-to-tab in case the first autoplay
+           attempt was blocked or interrupted. */
+        video.addEventListener('ended', function () { video.currentTime = 0; play(); });
+        video.addEventListener('canplay', play);
+        window.addEventListener('pageshow', play);
+        document.addEventListener('visibilitychange', function () {
+          if (!document.hidden) play();
+        });
+        function hideVideo() { video.style.display = 'none'; if (ui) ui.style.display = 'none'; }
+        video.addEventListener('error', hideVideo);
+        var source = video.querySelector('source');
+        if (source) source.addEventListener('error', hideVideo);
+        play();
+        sync();
+      })();
+
+      // Order/message form — stays on this page. Submitting prepares the
+      // message and shows send links (WhatsApp, Gmail, text) plus a copy
+      // option. Never navigate the page itself to a mailto:/sms: URL:
+      // in an embedded browser that replaces the page with an error, and
+      // a mailto: link does nothing at all when no mail app is set up.
+      var form = document.getElementById('contact-form');
+      var note = document.getElementById('form-note');
+      form.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var name = document.getElementById('cf-name').value.trim();
+        var email = document.getElementById('cf-email').value.trim();
+        var msg = document.getElementById('cf-message').value.trim();
+        note.textContent = '';
+        if (!name || !email || !msg) {
+          note.textContent = 'Please fill in your name, email and a short message first.';
+          note.hidden = false;
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          note.textContent = 'That email address doesn\u2019t look complete — please check it and try again.';
+          note.hidden = false;
+          return;
+        }
+        var subject = 'Order / message from ' + name;
+        var body = msg + '\n\n— ' + name + ' (' + email + ')';
+
+        var strong = document.createElement('strong');
+        strong.textContent = 'Thanks, ' + name.split(' ')[0] + ' — your message is ready. Choose how to send it:';
+        note.appendChild(strong);
+
+        var actions = document.createElement('div');
+        actions.className = 'order-actions';
+
+        function sendLink(label, href, className, newTab) {
+          var a = document.createElement('a');
+          a.className = 'btn ' + className;
+          a.href = href;
+          a.textContent = label;
+          if (newTab) { a.target = '_blank'; a.rel = 'noopener'; }
+          actions.appendChild(a);
+          return a;
+        }
+        sendLink('Send on WhatsApp',
+          'https://wa.me/61412345678?text=' + encodeURIComponent(body),
+          'btn-wa', true);
+        // Gmail compose in a new tab, like WhatsApp. A mailto: link does
+        // nothing in Chrome when no mail app is registered as its handler.
+        sendLink('Send by Gmail',
+          'https://mail.google.com/mail/?view=cm&fs=1' +
+            '&to=hello@mochaandmeadow.com.au' +
+            '&su=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(body),
+          'btn-outline', true);
+        sendLink('Send by Text',
+          'sms:+61412345678?&body=' + encodeURIComponent(body),
+          'btn-outline', false);
+
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-outline';
+        copyBtn.textContent = 'Copy Message';
+        copyBtn.addEventListener('click', function () {
+          function done(ok) {
+            copyBtn.textContent = ok ? 'Copied ✓' : 'Copy failed — email hello@mochaandmeadow.com.au';
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(body).then(
+              function () { done(true); },
+              function () { done(false); });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = body;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+        });
+        actions.appendChild(copyBtn);
+        note.appendChild(actions);
+
+        var fallback = document.createElement('p');
+        fallback.style.marginTop = '12px';
+        fallback.textContent = 'Or call us on +61 412 345 678 — we usually respond within the hour during opening times.';
+        note.appendChild(fallback);
+        note.hidden = false;
+        note.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    </script>
+  </body>
+</html>
